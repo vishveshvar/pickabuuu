@@ -1,0 +1,8 @@
+{
+  "_comment": "Caps Docker container log growth so a chatty container can't fill the disk. Install: sudo cp deploy/ops/docker-daemon.json /etc/docker/daemon.json && sudo systemctl restart docker",
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "5"
+  }
+}

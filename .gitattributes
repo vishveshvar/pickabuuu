@@ -1,0 +1,5 @@
+# Shell scripts must use LF so they run inside Linux containers regardless of
+# the OS they were committed from (Windows checkouts otherwise add CRLF and
+# break the `#!/bin/sh` shebang).
+*.sh text eol=lf
+docker-entrypoint.sh text eol=lf

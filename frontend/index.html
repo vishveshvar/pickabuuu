@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NMNP5TC4');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/96x96.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FF4F70" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Pickabuuu" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/198x198.svg" />
+    <title>Pickabuuu — Wish it. Share it. Receive it.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap"></noscript>
+    <!-- No og:/twitter: tags here. react-helmet owns them per route, and
+         crawlers get the SSR routes under /api/seo/render/. Static copies
+         carried homepage values onto every page and, once data-rh was
+         removed, helmet stopped replacing them and emitted a second set. -->
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pickabuuu.com/#organization",
+          "name": "Pickabuuu",
+          "legalName": "Pickabuuu",
+          "url": "https://pickabuuu.com/",
+          "logo": "https://pickabuuu.com/icon-192.png",
+          "foundingDate": "2024",
+          "areaServed": "IN",
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "email": "hello@pickabuuu.com",
+              "contactType": "customer support"
+            }
+          ],
+          "sameAs": [
+            "https://instagram.com/pickabuuu",
+            "https://twitter.com/pickabuuu",
+            "https://facebook.com/pickabuuu"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pickabuuu.com/#website",
+          "url": "https://pickabuuu.com/",
+          "name": "Pickabuuu",
+          "publisher": {
+            "@id": "https://pickabuuu.com/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://pickabuuu.com/discover?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <!-- Google Identity Services (Sign in with Google) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMNP5TC4"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

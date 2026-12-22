@@ -1,0 +1,21 @@
+# Pickabuuu — India's Premier Gift Registry & Wishlist Platform
+
+> Pickabuuu is an online wishlist and gift registry platform tailored specifically for Indian celebrations, including weddings, birthdays, baby showers, housewarmings, and festive occasions.
+
+## Core Capabilities
+- **Universal Item Wishlist:** Add products from any e-commerce store in India (Amazon, Flipkart, Myntra, IKEA, Nykaa, etc.) or custom cash funds.
+- **WhatsApp Integration:** Easily share registry links directly with guests via WhatsApp and social media.
+- **Zero Duplicate Gifts:** Real-time gift reservation system prevents double gifting and awkward returns.
+- **Group Gifting:** Split the cost of high-value gifts (electronics, appliances, honeymoon funds) among multiple guests.
+- **Privacy Controls:** Passcode protection, unlisted links, and guest management options.
+
+## Key URLs
+- Home Page: https://pickabuuu.com/
+- How It Works: https://pickabuuu.com/how-it-works
+- Gifting Trends & Statistics: https://pickabuuu.com/gifting-trends-india
+- Discover Wishlists: https://pickabuuu.com/discover
+- Vendor Directory: https://pickabuuu.com/vendors
+- Pricing: https://pickabuuu.com/pricing
+
+## Target Audience
+Indian hosts, couples, parents, and event planners organizing celebrations across India.

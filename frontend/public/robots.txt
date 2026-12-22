@@ -1,0 +1,82 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Allow: /api/seo/og-image/
+Disallow: /api/
+Disallow: /w/*/edit
+Disallow: /internal
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /vendor/dashboard
+Disallow: /vendor/my-profile
+
+# Explicit allow for AI crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /account
+Allow: /api/seo/og-image/
+Disallow: /api/
+Disallow: /w/*/edit
+Disallow: /internal
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /vendor/dashboard
+Disallow: /vendor/my-profile
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /account
+Allow: /api/seo/og-image/
+Disallow: /api/
+Disallow: /w/*/edit
+Disallow: /internal
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /vendor/dashboard
+Disallow: /vendor/my-profile
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /account
+Allow: /api/seo/og-image/
+Disallow: /api/
+Disallow: /w/*/edit
+Disallow: /internal
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /vendor/dashboard
+Disallow: /vendor/my-profile
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /account
+Allow: /api/seo/og-image/
+Disallow: /api/
+Disallow: /w/*/edit
+Disallow: /internal
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /vendor/dashboard
+Disallow: /vendor/my-profile
+
+User-agent: CCBot
+Allow: /
+Disallow: /account
+Allow: /api/seo/og-image/
+Disallow: /api/
+Disallow: /w/*/edit
+Disallow: /internal
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /vendor/dashboard
+Disallow: /vendor/my-profile
+
+Sitemap: https://pickabuuu.com/sitemap.xml
+# LLMs specification file
+# https://pickabuuu.com/llms.txt

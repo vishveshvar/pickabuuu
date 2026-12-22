@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Pickabuuu — Brand palette: Maroon · Gold · Cream · Deep Brown · Warm Taupe · Light Taupe */
+    --background: 38 44% 94%;            /* Cream #F6F1E8 */
+    --foreground: 0 32% 15%;             /* Deep Brown #321A1A */
+
+    --card: 38 44% 97%;
+    --card-foreground: 0 32% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 32% 15%;
+
+    /* Brand: Maroon #5B0F1A */
+    --primary: 351 84% 21%;
+    --primary-foreground: 38 44% 94%;
+    --primary-glow: 39 54% 50%;          /* Gold #C4933A */
+
+    /* Light Taupe #E6DDD1 */
+    --secondary: 34 30% 86%;
+    --secondary-foreground: 0 32% 15%;
+
+    --muted: 34 22% 89%;
+    --muted-foreground: 19 10% 43%;      /* Warm Taupe #7A6A63 */
+
+    --accent: 39 54% 50%;                /* Gold #C4933A */
+    --accent-foreground: 0 32% 15%;
+
+    --lavender: 34 30% 86%;
+    --lavender-foreground: 0 32% 15%;
+    --sun: 39 54% 68%;
+    --sun-foreground: 0 32% 15%;
+    --sky: 34 30% 86%;
+    --sky-foreground: 0 32% 15%;
+    --mint: 34 22% 89%;
+    --mint-foreground: 0 32% 15%;
+
+    --destructive: 0 65% 42%;
+    --destructive-foreground: 38 44% 94%;
+
+    --border: 34 20% 80%;                /* Light Taupe border */
+    --input: 34 20% 80%;
+    --ring: 351 84% 21%;                 /* Maroon */
+
+    --radius: 0.125rem;
+
+    --shadow-soft: 0 1px 0 hsl(0 32% 15% / 0.05), 0 2px 6px hsl(0 32% 15% / 0.04);
+    --shadow-card: 0 1px 0 hsl(0 32% 15% / 0.06), 0 24px 48px -28px hsl(0 32% 15% / 0.22);
+    --shadow-pop:  0 30px 60px -28px hsl(351 84% 21% / 0.32);
+    --shadow-glow: 0 0 30px hsl(39 54% 50% / 0.40);
+
+    --gradient-hero: linear-gradient(135deg, hsl(351 84% 18%) 0%, hsl(351 84% 14%) 100%);
+    --gradient-mint: linear-gradient(135deg, hsl(34 30% 90%), hsl(34 22% 84%));
+    --gradient-lav:  linear-gradient(135deg, hsl(34 30% 90%), hsl(34 22% 84%));
+    --gradient-sun:  linear-gradient(135deg, hsl(39 54% 68%), hsl(38 50% 56%));
+    --gradient-ink:  linear-gradient(135deg, hsl(351 84% 18%) 0%, hsl(351 84% 14%) 100%);
+    --gradient-candy: linear-gradient(135deg, hsl(351 84% 21%) 0%, hsl(39 54% 50%) 100%);
+
+    --font-display: 'Marcellus', 'Times New Roman', serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-accent: 'Cormorant Garamond', serif;
+
+    --bottom-nav-h: 4.25rem;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    /* Subtle block-print motif (SVG) using Maroon */
+    --motif-block: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%235B0F1A' stroke-opacity='0.07' stroke-width='1'><circle cx='40' cy='40' r='14'/><circle cx='40' cy='40' r='22'/><path d='M40 6 L44 22 L40 18 L36 22 Z'/><path d='M40 74 L44 58 L40 62 L36 58 Z'/><path d='M6 40 L22 36 L18 40 L22 44 Z'/><path d='M74 40 L58 36 L62 40 L58 44 Z'/></g></svg>");
+  }
+
+  .dark {
+    --background: 0 32% 8%;             /* Deep maroon-dark */
+    --foreground: 38 44% 90%;           /* Cream */
+    --card: 0 28% 12%;
+    --card-foreground: 38 44% 90%;
+    --popover: 0 28% 12%;
+    --popover-foreground: 38 44% 90%;
+    --primary: 39 54% 58%;              /* Gold in dark mode */
+    --primary-foreground: 0 32% 10%;
+    --primary-glow: 39 54% 68%;
+    --secondary: 0 20% 16%;
+    --secondary-foreground: 38 44% 90%;
+    --muted: 0 18% 14%;
+    --muted-foreground: 34 20% 60%;
+    --accent: 39 54% 50%;
+    --accent-foreground: 0 32% 10%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 38 44% 90%;
+    --border: 0 20% 18%;
+    --input: 0 20% 18%;
+    --ring: 39 54% 58%;
+  }
+
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    overscroll-behavior-y: auto;
+    font-weight: 400;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.005em;
+    font-weight: 400;
+  }
+  .font-accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; }
+
+  input, select, textarea, button { font-family: inherit; }
+}
+
+@layer utilities {
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-pop  { box-shadow: var(--shadow-pop); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .text-balance { text-wrap: balance; }
+
+  .bg-gradient-hero  { background-image: var(--gradient-hero); }
+  .bg-gradient-mint  { background-image: var(--gradient-mint); }
+  .bg-gradient-lav   { background-image: var(--gradient-lav); }
+  .bg-gradient-sun   { background-image: var(--gradient-sun); }
+  .bg-gradient-ink   { background-image: var(--gradient-ink); }
+  .bg-gradient-candy { background-image: var(--gradient-candy); }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .pb-safe { padding-bottom: calc(var(--safe-bottom) + 0.5rem); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .pb-nav  { padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 0.5rem); }
+
+  @keyframes sonar {
+    0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.5); }
+    70% { box-shadow: 0 0 0 15px hsl(var(--primary) / 0); }
+    100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+  }
+  .animate-sonar {
+    animation: sonar 2s infinite;
+  }
+
+  .digit-block {
+    @apply rounded-sm bg-secondary text-foreground grid place-items-center;
+    min-width: 64px;
+    padding: 0.75rem 0.25rem;
+  }
+
+  @keyframes rise-in { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .animate-rise { animation: rise-in 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+
+  @keyframes float-slow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .animate-float { animation: float-slow 8s ease-in-out infinite; }
+
+  .hover-lift { transition: transform 380ms cubic-bezier(0.22,1,0.36,1), box-shadow 380ms ease; }
+  .hover-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+
+  .animate-fade-up { animation: rise-in 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+
+  .hr-rule { border-top: 1px solid hsl(var(--border)); }
+  .rule { height: 1px; background: hsl(var(--border)); width: 100%; }
+
+  .bg-motif { background-image: var(--motif-block); background-size: 80px 80px; }
+
+  /* gold hairline divider with diamond center */
+  .gold-rule {
+    display: flex; align-items: center; gap: 0.75rem;
+    color: hsl(var(--accent));
+  }
+  .gold-rule::before, .gold-rule::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.6), transparent);
+  }
+  /* Custom scrollbar matching the reference image */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    border-right: 4px solid transparent;
+    background-clip: padding-box;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+    border-radius: 9999px;
+    border-right: 4px solid transparent;
+    background-clip: padding-box;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.8);
+    border-right: 4px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+/* ── iOS Safari text selection, caret repositioning & horizontal scroll ── */
+input, textarea {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  touch-action: pan-x pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Sticky-header offset for native form validation scroll ── */
+input, textarea, select {
+  scroll-margin-top: 130px;
+}
+
+

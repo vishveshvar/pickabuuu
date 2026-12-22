@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pickabuuu — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ─── TOKENS ────────────────────────────────────────────────── */
+:root {
+  --primary:          hsl(351, 84%, 21%);   /* Maroon     #5B0F1A */
+  --primary-light:    hsl(351, 84%, 30%);
+  --primary-faint:    hsl(351, 84%, 21%, 0.08);
+  --accent:           hsl(39, 54%, 50%);    /* Gold       #C4933A */
+  --accent-light:     hsl(39, 54%, 68%);
+  --accent-faint:     hsl(39, 54%, 50%, 0.12);
+  --background:       hsl(38, 44%, 94%);    /* Cream      #F6F1E8 */
+  --foreground:       hsl(0, 32%, 15%);     /* Deep Brown #321A1A */
+  --card:             hsl(38, 44%, 97%);    /* Off-cream  #FAF7F3 */
+  --secondary:        hsl(34, 30%, 86%);    /* Light taupe #E6DDD1 */
+  --muted:            hsl(34, 22%, 89%);
+  --muted-fg:         hsl(19, 10%, 43%);    /* Warm taupe #7A6A63 */
+  --border:           hsl(34, 20%, 80%);    /* #D4C8BC    */
+  --destructive:      hsl(0, 65%, 42%);
+
+  --gradient-ink:     linear-gradient(135deg, hsl(351, 84%, 18%) 0%, hsl(351, 84%, 14%) 100%);
+  --gradient-hero:    linear-gradient(135deg, hsl(351, 84%, 18%) 0%, hsl(351, 84%, 14%) 100%);
+  --gradient-sun:     linear-gradient(135deg, hsl(39, 54%, 68%), hsl(38, 50%, 56%));
+  --gradient-candy:   linear-gradient(135deg, hsl(351, 84%, 21%) 0%, hsl(39, 54%, 50%) 100%);
+  --gradient-mint:    linear-gradient(135deg, hsl(34, 30%, 90%), hsl(34, 22%, 84%));
+
+  --shadow-soft: 0 1px 0 rgba(50,26,26,.05), 0 2px 6px rgba(50,26,26,.04);
+  --shadow-card: 0 1px 0 rgba(50,26,26,.06), 0 24px 48px -28px rgba(50,26,26,.22);
+  --shadow-pop:  0 30px 60px -28px rgba(91,15,26,.32);
+  --shadow-glow: 0 0 30px rgba(196,147,58,.40);
+
+  --font-display: 'Marcellus', 'Times New Roman', serif;
+  --font-accent:  'Cormorant Garamond', serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --radius: 2px;
+  --sidebar-w: 240px;
+}
+
+/* ─── RESET ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); }
+img { max-width: 100%; }
+
+/* ─── LAYOUT ────────────────────────────────────────────────── */
+.layout { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  background: var(--primary);
+  padding: 2.5rem 0 2rem;
+  overflow-y: auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-brand {
+  padding: 0 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 1.5rem;
+}
+.sidebar-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #fff;
+  display: block;
+}
+.sidebar-brand-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-top: 0.3rem;
+  display: block;
+}
+.sidebar-section {
+  padding: 0 1.5rem 0.4rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+.sidebar-section:first-of-type { margin-top: 0; }
+.sidebar-nav a {
+  display: block;
+  padding: 0.45rem 1.5rem;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+.sidebar-nav a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+  border-left-color: var(--accent);
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1.5rem;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+}
+
+/* Main */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 4rem 3rem 8rem;
+  max-width: 1100px;
+}
+
+/* ─── SECTION ───────────────────────────────────────────────── */
+.section { margin-bottom: 6rem; }
+.section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  color: var(--primary);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.section-desc {
+  color: var(--muted-fg);
+  font-size: 0.9rem;
+  font-weight: 300;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 3rem 0;
+}
+.subsection-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* ─── GRID ──────────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.flex-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.flex-col { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* ─── CARD ──────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+.card-sm { border-radius: 0.75rem; padding: 1rem 1.25rem; }
+
+/* ─── CODE LABEL ────────────────────────────────────────────── */
+.code {
+  font-size: 0.72rem;
+  font-family: 'Courier New', monospace;
+  background: var(--secondary);
+  color: var(--foreground);
+  border-radius: 0.25rem;
+  padding: 0.15rem 0.4rem;
+}
+.code-block {
+  background: hsl(0,32%,10%);
+  color: hsl(39,54%,75%);
+  font-size: 0.75rem;
+  font-family: 'Courier New', monospace;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  line-height: 1.6;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+.code-block .cm { color: rgba(255,255,255,0.35); }
+.code-block .kw { color: hsl(196,60%,70%); }
+.code-block .st { color: hsl(90,50%,65%); }
+
+/* ─── COLOR SWATCH ──────────────────────────────────────────── */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+.swatch {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.swatch-block { height: 80px; }
+.swatch-meta { padding: 0.75rem; background: var(--card); }
+.swatch-name { font-size: 0.8rem; font-weight: 500; color: var(--foreground); }
+.swatch-token { font-size: 0.65rem; color: var(--muted-fg); font-family: 'Courier New', monospace; margin-top: 0.25rem; }
+.swatch-hex { font-size: 0.65rem; color: var(--muted-fg); font-family: 'Courier New', monospace; }
+
+/* ─── TYPOGRAPHY SPECIMEN ───────────────────────────────────── */
+.type-row { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.type-row:last-child { border-bottom: none; }
+.type-meta { font-size: 0.72rem; color: var(--muted-fg); font-family: 'Courier New', monospace; margin-bottom: 0.75rem; }
+.type-specimen { line-height: 1.1; }
+
+/* ─── HERO PREVIEW ──────────────────────────────────────────── */
+.hero-preview {
+  background: var(--gradient-ink);
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%235B0F1A' stroke-opacity='0.15' stroke-width='1'><circle cx='40' cy='40' r='14'/><circle cx='40' cy='40' r='22'/><path d='M40 6 L44 22 L40 18 L36 22 Z'/><path d='M40 74 L44 58 L40 62 L36 58 Z'/><path d='M6 40 L22 36 L18 40 L22 44 Z'/><path d='M74 40 L58 36 L62 40 L58 44 Z'/></g></svg>");
+  background-size: 80px 80px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+.hero-preview * { position: relative; }
+
+/* ─── BUTTON STYLES ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.btn-lg  { height: 3rem; padding: 0 2.5rem; }
+.btn-md  { height: 2.75rem; padding: 0 2rem; }
+.btn-sm  { height: 2.25rem; padding: 0 1.5rem; font-size: 0.62rem; }
+.btn-primary { background: var(--accent); color: hsl(0,32%,15%); }
+.btn-primary:hover { background: hsl(39,54%,44%); }
+.btn-dark { background: var(--foreground); color: var(--background); }
+.btn-dark:hover { background: hsl(0,32%,20%); }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--foreground);
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-outline-inv {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.9);
+}
+.btn-ghost { background: transparent; color: var(--muted-fg); }
+.btn-ghost:hover { color: var(--foreground); background: var(--secondary); }
+.btn-hero { background: var(--gradient-hero); color: #fff; box-shadow: var(--shadow-pop); }
+.btn-hero:hover { box-shadow: var(--shadow-glow); }
+.btn-pill { border-radius: 9999px; }
+.btn-sm-pill { border-radius: 9999px; height: 2.25rem; padding: 0 1.25rem; font-size: 0.62rem; }
+
+/* ─── GOLD DIVIDER ──────────────────────────────────────────── */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+.gold-divider .line {
+  height: 1px;
+  width: 5rem;
+  background: linear-gradient(90deg, transparent, hsl(39,54%,50%,0.55), transparent);
+}
+.gold-divider .diamond {
+  color: hsl(39,54%,50%);
+  font-size: 0.6rem;
+}
+
+/* On dark bg */
+.gold-divider-dark .line { background: linear-gradient(90deg, transparent, hsl(39,54%,50%,0.55), transparent); }
+.gold-divider-dark .diamond { color: hsl(39,54%,50%); }
+
+/* ─── BADGE ─────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid;
+}
+.badge-accent { background: hsl(39,54%,50%,0.1); color: hsl(39,54%,38%); border-color: hsl(39,54%,50%,0.2); }
+.badge-primary { background: hsl(351,84%,21%,0.08); color: var(--primary); border-color: hsl(351,84%,21%,0.15); }
+.badge-muted { background: var(--secondary); color: var(--muted-fg); border-color: var(--border); }
+
+/* ─── FORM DEMO ──────────────────────────────────────────────── */
+.input-demo {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-demo:focus { border-color: var(--primary); box-shadow: 0 0 0 2px hsl(351,84%,21%,0.08); }
+
+/* ─── PROGRESS ──────────────────────────────────────────────── */
+.progress-bar {
+  height: 0.5rem;
+  background: var(--secondary);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 9999px;
+  transition: width 0.4s;
+}
+
+/* ─── TONE ──────────────────────────────────────────────────── */
+.tone-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.75rem; }
+.tone-bad { background: hsl(0,65%,42%,0.06); border: 1px solid hsl(0,65%,42%,0.2); border-radius: 0.5rem; padding: 0.75rem 1rem; font-size: 0.85rem; }
+.tone-good { background: hsl(120,40%,38%,0.06); border: 1px solid hsl(120,40%,38%,0.2); border-radius: 0.5rem; padding: 0.75rem 1rem; font-size: 0.85rem; }
+.tone-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.4rem; }
+.tone-bad .tone-label { color: hsl(0,65%,42%); }
+.tone-good .tone-label { color: hsl(120,40%,32%); }
+
+/* ─── TAG CHIP ───────────────────────────────────────────────── */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.72rem; font-weight: 500;
+  background: var(--secondary); color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+}
+
+/* ─── EYEBROW ───────────────────────────────────────────────── */
+.eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--muted-fg);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.eyebrow .el {
+  height: 1px; width: 3.5rem;
+  background: linear-gradient(90deg, transparent, hsl(39,54%,50%,0.5), transparent);
+}
+
+/* ─── ANNOTATION ────────────────────────────────────────────── */
+.annotation {
+  font-size: 0.7rem;
+  color: var(--muted-fg);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+.usage-rule {
+  background: var(--secondary);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  margin: 0.75rem 0;
+  color: var(--foreground);
+}
+.do-tag {
+  display: inline-block;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  margin-right: 0.4rem;
+}
+.do { background: hsl(120,40%,38%,0.12); color: hsl(120,40%,28%); }
+.dont { background: hsl(0,65%,42%,0.12); color: hsl(0,65%,36%); }
+
+/* ─── ICON DEMO ─────────────────────────────────────────────── */
+.icon-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  aspect-ratio: 1;
+  font-size: 0.7rem;
+  color: var(--muted-fg);
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.icon-demo svg { color: var(--primary); }
+
+/* ─── GRADIENT SWATCH ───────────────────────────────────────── */
+.gradient-card {
+  border-radius: 1rem;
+  padding: 2rem;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.gradient-card-label { font-size: 0.72rem; letter-spacing: 0.1em; font-family: 'Courier New', monospace; }
+
+/* ─── OVERVIEW HERO ─────────────────────────────────────────── */
+.brand-hero {
+  background: var(--gradient-ink);
+  border-radius: 1.5rem;
+  padding: 4rem 3rem;
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.brand-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%235B0F1A' stroke-opacity='0.15' stroke-width='1'><circle cx='40' cy='40' r='14'/><circle cx='40' cy='40' r='22'/><path d='M40 6 L44 22 L40 18 L36 22 Z'/><path d='M40 74 L44 58 L40 62 L36 58 Z'/><path d='M6 40 L22 36 L18 40 L22 44 Z'/><path d='M74 40 L58 36 L62 40 L58 44 Z'/></g></svg>");
+  background-size: 80px 80px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+.brand-hero * { position: relative; }
+.brand-hero-eyebrow {
+  font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45); margin-bottom: 1.25rem;
+}
+.brand-hero-title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+.brand-hero-accent {
+  font-family: var(--font-accent);
+  font-size: 3rem;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1.1;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+.brand-hero-desc {
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  font-size: 0.95rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 2rem 1.5rem 6rem; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .tone-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ─── SIDEBAR ────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="sidebar-brand-name">Pickabuuu</span>
+    <span class="sidebar-brand-label">Brand Guidelines</span>
+  </div>
+
+  <div class="sidebar-nav">
+    <span class="sidebar-section">Foundation</span>
+    <a href="#identity">Brand Identity</a>
+    <a href="#logo">Logo</a>
+    <a href="#colors">Color System</a>
+    <a href="#typography">Typography</a>
+
+    <span class="sidebar-section">Visual</span>
+    <a href="#gradients">Gradients</a>
+    <a href="#motif">Motif Pattern</a>
+    <a href="#shadows">Shadows & Elevation</a>
+    <a href="#radius">Border Radius</a>
+
+    <span class="sidebar-section">Components</span>
+    <a href="#buttons">Buttons</a>
+    <a href="#cards">Cards</a>
+    <a href="#forms">Forms & Inputs</a>
+    <a href="#badges">Badges & Tags</a>
+    <a href="#dividers">Dividers</a>
+    <a href="#labels">Section Labels</a>
+    <a href="#icons">Iconography</a>
+
+    <span class="sidebar-section">Patterns</span>
+    <a href="#hero">Hero Section</a>
+    <a href="#motion">Motion</a>
+
+    <span class="sidebar-section">Voice</span>
+    <a href="#tone">Tone of Voice</a>
+    <a href="#donts">Do's & Don'ts</a>
+  </div>
+
+  <div class="sidebar-footer">Version 1.0 · May 2026<br />EyeLevel Growth Studio</div>
+</aside>
+
+<!-- ─── MAIN ──────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Brand overview hero -->
+  <div class="brand-hero">
+    <p class="brand-hero-eyebrow">Pickabuuu · Brand Guidelines · 2026</p>
+    <h1 class="brand-hero-title">Gifting, reimagined</h1>
+    <span class="brand-hero-accent">with grace.</span>
+    <p class="brand-hero-desc">
+      A complete reference for how Pickabuuu looks, sounds, and feels — for designers, engineers, and anyone building on this brand.
+    </p>
+  </div>
+
+
+  <!-- ─── 1. BRAND IDENTITY ─── -->
+  <section class="section" id="identity">
+    <p class="section-label">01 · Foundation</p>
+    <h2 class="section-title">Brand Identity</h2>
+    <p class="section-desc">Pickabuuu is India's all-occasion gifting wishlist platform. The brand sits at the intersection of warmth and restraint — celebrating Indian generosity through a lens of premium, editorial craft.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <p class="section-label" style="margin-bottom:.5rem">Name</p>
+        <p style="font-family:var(--font-display);font-size:2rem;color:var(--primary)">Pickabuuu</p>
+        <p class="annotation">Always three u's. Always one word. Never abbreviated.</p>
+      </div>
+      <div class="card">
+        <p class="section-label" style="margin-bottom:.5rem">Tagline</p>
+        <p style="font-family:var(--font-display);font-size:1.25rem;color:var(--primary)">"Wish it. Share it. Receive it."</p>
+        <p class="annotation">Three beats, full stop. Used in footer and key hero moments.</p>
+      </div>
+    </div>
+
+    <div class="subsection-title">Brand Pillars</div>
+    <div class="grid-3" style="margin-top:1rem">
+      <div class="card card-sm">
+        <p style="font-family:var(--font-display);font-size:1.05rem;color:var(--primary);margin-bottom:.4rem">Indian at Heart</p>
+        <p style="font-size:.83rem;color:var(--muted-fg);font-weight:300">Built around the celebration calendar of India — not adapted from Western registries.</p>
+      </div>
+      <div class="card card-sm">
+        <p style="font-family:var(--font-display);font-size:1.05rem;color:var(--primary);margin-bottom:.4rem">Private by Default</p>
+        <p style="font-size:.83rem;color:var(--muted-fg);font-weight:300">Your address and wishlist stay yours. Share only with people you trust.</p>
+      </div>
+      <div class="card card-sm">
+        <p style="font-family:var(--font-display);font-size:1.05rem;color:var(--primary);margin-bottom:.4rem">Premium Restraint</p>
+        <p style="font-size:.83rem;color:var(--muted-fg);font-weight:300">No clutter, no confetti, no noise. Elegant, considered, editorial.</p>
+      </div>
+    </div>
+
+    <div class="subsection-title">Mission Statement</div>
+    <div class="card" style="background:var(--primary);border-color:transparent;padding:2rem">
+      <p style="font-family:var(--font-accent);font-size:1.5rem;font-style:italic;color:rgba(255,255,255,.9);line-height:1.4">
+        "Pickabuuu exists so that generosity lands with intention — and every gift given is one that is truly wanted."
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ─── 2. LOGO ─── -->
+  <section class="section" id="logo">
+    <p class="section-label">02 · Foundation</p>
+    <h2 class="section-title">Logo</h2>
+    <p class="section-desc">The Pickabuuu logo is a custom SVG mark with an embedded illustration. It is the primary brand identifier and should only appear in its approved forms.</p>
+
+    <div class="grid-2">
+      <div class="card" style="display:flex;align-items:center;justify-content:center;padding:3rem;background:var(--background);min-height:140px">
+        <img src="frontend/src/assets/logo.svg" alt="Pickabuuu logo" style="height:64px;object-fit:contain" onerror="this.parentElement.innerHTML='<p style=&quot;font-family:var(--font-display);font-size:2rem;color:var(--primary)&quot;>Pickabuuu</p><p style=&quot;font-size:.7rem;color:var(--muted-fg);margin-top:.25rem&quot;>[logo.svg — open from project root]</p>'" />
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:center;padding:3rem;background:var(--primary);border-color:transparent;min-height:140px">
+        <img src="frontend/src/assets/logo.svg" alt="Pickabuuu logo on dark" style="height:64px;object-fit:contain;filter:brightness(0) invert(1)" onerror="this.parentElement.innerHTML='<p style=&quot;font-family:var(--font-display);font-size:2rem;color:#fff&quot;>Pickabuuu</p><p style=&quot;font-size:.7rem;color:rgba(255,255,255,.5);margin-top:.25rem&quot;>[logo on dark background]</p>'" />
+      </div>
+    </div>
+
+    <div class="subsection-title">Logo Rules</div>
+    <div class="grid-2" style="margin-top:.75rem">
+      <div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Use the SVG at <code class="code">h-7 md:h-8</code> (28–32px height) in the SiteHeader</div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Use <code class="code">h-14 md:h-16</code> in transparent hero headers</div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Maintain clear space of at least 1× the logo height on all sides</div>
+      </div>
+      <div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Stretch, rotate, recolor, or add effects to the logo</div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Place the logo on a busy photographic background without a protective overlay</div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use the wordmark "PICKABUUU" in a different font as a logo substitute</div>
+      </div>
+    </div>
+
+    <div class="subsection-title">In Code</div>
+    <div class="code-block"><span class="cm">// SiteHeader logo</span><br/>
+&lt;img src={logo} alt="Pickabuuu" <span class="kw">className</span>=<span class="st">"h-7 md:h-8 object-contain"</span> /&gt;<br/><br/>
+<span class="cm">// Hero / transparent header</span><br/>
+&lt;img src={logo} alt="Pickabuuu" <span class="kw">className</span>=<span class="st">"h-14 md:h-16 object-contain"</span> /&gt;</div>
+  </section>
+
+
+  <!-- ─── 3. COLORS ─── -->
+  <section class="section" id="colors">
+    <p class="section-label">03 · Foundation</p>
+    <h2 class="section-title">Color System</h2>
+    <p class="section-desc">All colors are defined as HSL CSS custom properties. Tailwind classes reference these tokens via <code class="code">hsl(var(--token))</code>. Never hardcode hex values in components.</p>
+
+    <div class="subsection-title">Primary Palette</div>
+    <div class="swatch-grid" style="margin-top:1rem">
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(351,84%,21%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Maroon</div>
+          <div class="swatch-token">--primary</div>
+          <div class="swatch-hex">hsl(351, 84%, 21%) · #5B0F1A</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(39,54%,50%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Gold</div>
+          <div class="swatch-token">--accent</div>
+          <div class="swatch-hex">hsl(39, 54%, 50%) · #C4933A</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(38,44%,94%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Cream</div>
+          <div class="swatch-token">--background</div>
+          <div class="swatch-hex">hsl(38, 44%, 94%) · #F6F1E8</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(0,32%,15%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Deep Brown</div>
+          <div class="swatch-token">--foreground</div>
+          <div class="swatch-hex">hsl(0, 32%, 15%) · #321A1A</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(38,44%,97%);border-top:1px solid hsl(34,20%,88%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Off-Cream</div>
+          <div class="swatch-token">--card</div>
+          <div class="swatch-hex">hsl(38, 44%, 97%) · #FAF7F3</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(34,30%,86%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Light Taupe</div>
+          <div class="swatch-token">--secondary</div>
+          <div class="swatch-hex">hsl(34, 30%, 86%) · #E6DDD1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(19,10%,43%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Warm Taupe</div>
+          <div class="swatch-token">--muted-foreground</div>
+          <div class="swatch-hex">hsl(19, 10%, 43%) · #7A6A63</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(34,20%,80%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Border</div>
+          <div class="swatch-token">--border</div>
+          <div class="swatch-hex">hsl(34, 20%, 80%) · #D4C8BC</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Extended Palette</div>
+    <div class="swatch-grid" style="margin-top:1rem">
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(351,84%,18%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Ink Dark</div>
+          <div class="swatch-token">Hero/CTA bg start</div>
+          <div class="swatch-hex">hsl(351, 84%, 18%)</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(351,84%,14%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Ink Darker</div>
+          <div class="swatch-token">Hero/CTA bg end</div>
+          <div class="swatch-hex">hsl(351, 84%, 14%)</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(38,28%,89%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Warm Taupe Bg</div>
+          <div class="swatch-token">How It Works section</div>
+          <div class="swatch-hex">hsl(38, 28%, 89%)</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(39,54%,68%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Gold Light</div>
+          <div class="swatch-token">--sun / gradient-sun</div>
+          <div class="swatch-hex">hsl(39, 54%, 68%)</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:hsl(0,65%,42%)"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">Destructive</div>
+          <div class="swatch-token">--destructive</div>
+          <div class="swatch-hex">hsl(0, 65%, 42%)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Color Usage Rules</div>
+    <div class="usage-rule"><span class="do-tag do">DO</span> Use <strong>Maroon</strong> for all primary interactive elements, headings, and brand moments on light backgrounds</div>
+    <div class="usage-rule"><span class="do-tag do">DO</span> Use <strong>Gold</strong> for italic accent words, hairline dividers, badges, eyebrow labels, and the primary CTA button</div>
+    <div class="usage-rule"><span class="do-tag do">DO</span> Use <strong>Cream</strong> as the default page background — never white</div>
+    <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use gold as a background for large areas — it is an accent, not a base</div>
+    <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use pure black (#000) or pure white (#fff) — always use brand tokens</div>
+  </section>
+
+
+  <!-- ─── 4. TYPOGRAPHY ─── -->
+  <section class="section" id="typography">
+    <p class="section-label">04 · Foundation</p>
+    <h2 class="section-title">Typography</h2>
+    <p class="section-desc">Three typefaces form the brand's typographic voice. Each serves a distinct role and must not be substituted.</p>
+
+    <div class="type-row">
+      <div class="type-meta">font-display · Marcellus · serif · weight 400 · letter-spacing -0.005em</div>
+      <p class="type-specimen" style="font-family:'Marcellus',serif;font-size:3.5rem;color:var(--primary);line-height:1.05">
+        Pickabuuu
+      </p>
+      <p style="font-family:'Marcellus',serif;font-size:1.75rem;color:var(--primary);margin-top:.5rem">Section headings, card titles, H1–H3</p>
+      <p class="annotation">Used for: H1, H2, H3, card titles, display numbers, step labels. Always weight 400 — Marcellus has no other weight.</p>
+      <div class="code-block" style="margin-top:.75rem">font-family: 'Marcellus', 'Times New Roman', serif;<br/><span class="cm">// Tailwind: font-display (applied globally to h1–h4)</span></div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">font-accent · Cormorant Garamond · italic · weight 500 · used only in italic</div>
+      <p class="type-specimen" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:3.5rem;color:var(--accent);line-height:1.05">
+        with grace.
+      </p>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.75rem;color:var(--accent);margin-top:.5rem">auspicious · thoughtfulness · reimagined</p>
+      <p class="annotation">Used exclusively for: italic accent words within headings. Always gold (var(--accent)) on any background. Never upright. Never as body text.</p>
+      <div class="code-block" style="margin-top:.75rem">font-family: 'Cormorant Garamond', serif; font-style: italic;<br/><span class="cm">// Tailwind: font-accent (+ italic class is applied automatically)</span></div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">font-body · Inter · weights 300 / 400 / 500 / 600</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1rem">
+        <div>
+          <p style="font-size:.65rem;color:var(--muted-fg);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem">Body / Regular 400</p>
+          <p style="font-size:1rem;line-height:1.65">India celebrates more than anyone — and deserves a better way to gift.</p>
+        </div>
+        <div>
+          <p style="font-size:.65rem;color:var(--muted-fg);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem">Light 300</p>
+          <p style="font-size:1rem;font-weight:300;line-height:1.65;color:var(--muted-fg)">Create a wishlist for any occasion. Share one link. Receive exactly what you wished for.</p>
+        </div>
+        <div>
+          <p style="font-size:.65rem;color:var(--muted-fg);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem">Medium 500</p>
+          <p style="font-size:.875rem;font-weight:500">Item names, form labels, card metadata</p>
+        </div>
+        <div>
+          <p style="font-size:.65rem;color:var(--muted-fg);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem">Semibold 600 + Uppercase</p>
+          <p style="font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase">Button text · Eyebrow labels · Tags</p>
+        </div>
+      </div>
+      <p class="annotation">Default for all UI text — labels, descriptions, buttons, metadata. Never bold (700) in UI components.</p>
+    </div>
+
+    <div class="subsection-title">Type Scale</div>
+    <div class="card" style="margin-top:1rem;overflow:hidden">
+      <table style="width:100%;border-collapse:collapse;font-size:.8rem">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border)">
+            <th style="text-align:left;padding:.6rem 1rem;color:var(--muted-fg);font-weight:500;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase">Role</th>
+            <th style="text-align:left;padding:.6rem 1rem;color:var(--muted-fg);font-weight:500;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase">Font</th>
+            <th style="text-align:left;padding:.6rem 1rem;color:var(--muted-fg);font-weight:500;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase">Size (mobile → desktop)</th>
+            <th style="text-align:left;padding:.6rem 1rem;color:var(--muted-fg);font-weight:500;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase">Tailwind</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.7rem 1rem;font-weight:500">Hero H1</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Marcellus</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">36px → 60px</td>
+            <td style="padding:.7rem 1rem"><code class="code">text-3xl sm:text-5xl md:text-6xl</code></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.7rem 1rem;font-weight:500">Section H2</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Marcellus</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">28px → 48px</td>
+            <td style="padding:.7rem 1rem"><code class="code">text-3xl md:text-5xl</code></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.7rem 1rem;font-weight:500">Card title H3</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Marcellus</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">20–24px</td>
+            <td style="padding:.7rem 1rem"><code class="code">text-xl md:text-2xl</code></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.7rem 1rem;font-weight:500">Italic accent</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Cormorant italic</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Matches sibling H1/H2</td>
+            <td style="padding:.7rem 1rem"><code class="code">font-accent italic text-accent</code></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.7rem 1rem;font-weight:500">Body paragraph</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Inter 300</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">15–16px</td>
+            <td style="padding:.7rem 1rem"><code class="code">text-base font-light</code></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.7rem 1rem;font-weight:500">Eyebrow label</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Inter 600</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">10px</td>
+            <td style="padding:.7rem 1rem"><code class="code">text-[10px] uppercase tracking-[0.38em]</code></td>
+          </tr>
+          <tr>
+            <td style="padding:.7rem 1rem;font-weight:500">Button text</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">Inter 600</td>
+            <td style="padding:.7rem 1rem;color:var(--muted-fg)">11px</td>
+            <td style="padding:.7rem 1rem"><code class="code">text-[11px] font-semibold tracking-[0.22em] uppercase</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ─── 5. GRADIENTS ─── -->
+  <section class="section" id="gradients">
+    <p class="section-label">05 · Visual</p>
+    <h2 class="section-title">Gradients & Backgrounds</h2>
+    <p class="section-desc">Gradients are used sparingly to convey depth and brand identity. Each has a specific role.</p>
+
+    <div class="grid-2" style="margin-top:1rem">
+      <div>
+        <div class="gradient-card" style="background:var(--gradient-ink);color:#fff">
+          <div class="gradient-card-label" style="color:rgba(255,255,255,.5)">bg-gradient-ink</div>
+        </div>
+        <div class="card card-sm" style="margin-top:.75rem">
+          <p style="font-weight:500;font-size:.85rem;margin-bottom:.3rem">Ink / Hero</p>
+          <p style="font-size:.78rem;color:var(--muted-fg)">Used on: all hero sections, bottom CTA sections</p>
+          <p style="font-family:'Courier New',monospace;font-size:.68rem;margin-top:.5rem;color:var(--muted-fg)">135deg · hsl(351,84%,18%) → hsl(351,84%,14%)</p>
+        </div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:var(--gradient-hero);color:#fff">
+          <div class="gradient-card-label" style="color:rgba(255,255,255,.5)">bg-gradient-hero</div>
+        </div>
+        <div class="card card-sm" style="margin-top:.75rem">
+          <p style="font-weight:500;font-size:.85rem;margin-bottom:.3rem">Hero (same as Ink)</p>
+          <p style="font-size:.78rem;color:var(--muted-fg)">Used on: "New Plan" buttons, profile install CTA, nav gradient buttons</p>
+          <p style="font-family:'Courier New',monospace;font-size:.68rem;margin-top:.5rem;color:var(--muted-fg)">135deg · hsl(351,84%,18%) → hsl(351,84%,14%)</p>
+        </div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:var(--gradient-sun)">
+          <div class="gradient-card-label" style="color:rgba(50,26,26,.6)">bg-gradient-sun</div>
+        </div>
+        <div class="card card-sm" style="margin-top:.75rem">
+          <p style="font-weight:500;font-size:.85rem;margin-bottom:.3rem">Sun / Gold</p>
+          <p style="font-size:.78rem;color:var(--muted-fg)">Used on: "Unlimited" pack card icon bg, highlight accents</p>
+          <p style="font-family:'Courier New',monospace;font-size:.68rem;margin-top:.5rem;color:var(--muted-fg)">135deg · hsl(39,54%,68%) → hsl(38,50%,56%)</p>
+        </div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:var(--gradient-candy)">
+          <div class="gradient-card-label" style="color:rgba(255,255,255,.8)">bg-gradient-candy</div>
+        </div>
+        <div class="card card-sm" style="margin-top:.75rem">
+          <p style="font-weight:500;font-size:.85rem;margin-bottom:.3rem">Candy / Brand</p>
+          <p style="font-size:.78rem;color:var(--muted-fg)">Used on: special marketing moments, brand gradient text effects</p>
+          <p style="font-family:'Courier New',monospace;font-size:.68rem;margin-top:.5rem;color:var(--muted-fg)">135deg · hsl(351,84%,21%) → hsl(39,54%,50%)</p>
+        </div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:var(--gradient-mint)">
+          <div class="gradient-card-label" style="color:var(--muted-fg)">bg-gradient-mint</div>
+        </div>
+        <div class="card card-sm" style="margin-top:.75rem">
+          <p style="font-weight:500;font-size:.85rem;margin-bottom:.3rem">Mint / Taupe</p>
+          <p style="font-size:.78rem;color:var(--muted-fg)">Used on: "Starter" credit pack icon, secondary card accents</p>
+          <p style="font-family:'Courier New',monospace;font-size:.68rem;margin-top:.5rem;color:var(--muted-fg)">135deg · hsl(34,30%,90%) → hsl(34,22%,84%)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Warm Taupe Background</div>
+    <div class="card" style="background:hsl(38,28%,89%);margin-top:.75rem;padding:2rem">
+      <p style="font-family:var(--font-display);font-size:1.5rem;color:var(--primary);margin-bottom:.5rem">How It Works section</p>
+      <p style="font-size:.85rem;color:var(--muted-fg);font-weight:300">Background value: <code class="code">hsl(38 28% 89%)</code> — used only for the "How It Works / Three quiet steps" section on the Landing page to create visual rhythm.</p>
+    </div>
+  </section>
+
+
+  <!-- ─── 6. MOTIF ─── -->
+  <section class="section" id="motif">
+    <p class="section-label">06 · Visual</p>
+    <h2 class="section-title">Motif Pattern</h2>
+    <p class="section-desc">A subtle block-print SVG motif applied over hero sections. It evokes Indian textiles and print heritage — visible only at 6% opacity on dark backgrounds.</p>
+
+    <div class="grid-2">
+      <div style="background:var(--gradient-ink);border-radius:1rem;padding:3rem;min-height:160px;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background-image:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%235B0F1A' stroke-opacity='0.07' stroke-width='1'><circle cx='40' cy='40' r='14'/><circle cx='40' cy='40' r='22'/><path d='M40 6 L44 22 L40 18 L36 22 Z'/><path d='M40 74 L44 58 L40 62 L36 58 Z'/><path d='M6 40 L22 36 L18 40 L22 44 Z'/><path d='M74 40 L58 36 L62 40 L58 44 Z'/></g></svg>&quot;);background-size:80px 80px;opacity:.6;pointer-events:none"></div>
+        <p style="color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;position:relative">bg-motif · on hero (6% opacity)</p>
+      </div>
+      <div style="background:var(--background);border:1px solid var(--border);border-radius:1rem;padding:3rem;min-height:160px;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background-image:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%235B0F1A' stroke-opacity='0.07' stroke-width='1'><circle cx='40' cy='40' r='14'/><circle cx='40' cy='40' r='22'/><path d='M40 6 L44 22 L40 18 L36 22 Z'/><path d='M40 74 L44 58 L40 62 L36 58 Z'/><path d='M6 40 L22 36 L18 40 L22 44 Z'/><path d='M74 40 L58 36 L62 40 L58 44 Z'/></g></svg>&quot;);background-size:80px 80px;pointer-events:none"></div>
+        <p style="color:var(--muted-fg);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;position:relative">bg-motif · isolated (100% opacity)</p>
+      </div>
+    </div>
+    <div class="code-block" style="margin-top:1rem"><span class="cm">/* Always applied as a pointer-events-none overlay */</span><br/>
+&lt;div <span class="kw">className</span>=<span class="st">"pointer-events-none absolute inset-0 bg-motif opacity-[0.06]"</span> /&gt;</div>
+  </section>
+
+
+  <!-- ─── 7. SHADOWS ─── -->
+  <section class="section" id="shadows">
+    <p class="section-label">07 · Visual</p>
+    <h2 class="section-title">Shadows & Elevation</h2>
+    <p class="section-desc">Four shadow levels define the elevation system. Shadows use maroon-tinted dark rather than neutral black.</p>
+
+    <div class="grid-4" style="margin-top:1rem">
+      <div class="card" style="min-height:100px;box-shadow:0 1px 0 rgba(50,26,26,.05),0 2px 6px rgba(50,26,26,.04)">
+        <p style="font-weight:500;font-size:.82rem;margin-bottom:.3rem">Soft</p>
+        <p class="annotation" style="margin-top:.2rem">Default card idle</p>
+        <code class="code" style="display:block;margin-top:.5rem">shadow-soft</code>
+      </div>
+      <div class="card" style="min-height:100px;box-shadow:0 1px 0 rgba(50,26,26,.06),0 24px 48px -28px rgba(50,26,26,.22)">
+        <p style="font-weight:500;font-size:.82rem;margin-bottom:.3rem">Card</p>
+        <p class="annotation" style="margin-top:.2rem">Card hover state</p>
+        <code class="code" style="display:block;margin-top:.5rem">shadow-card</code>
+      </div>
+      <div class="card" style="min-height:100px;box-shadow:0 30px 60px -28px rgba(91,15,26,.32)">
+        <p style="font-weight:500;font-size:.82rem;margin-bottom:.3rem">Pop</p>
+        <p class="annotation" style="margin-top:.2rem">Primary action buttons, hero CTAs</p>
+        <code class="code" style="display:block;margin-top:.5rem">shadow-pop</code>
+      </div>
+      <div class="card" style="min-height:100px;box-shadow:0 0 30px rgba(196,147,58,.40)">
+        <p style="font-weight:500;font-size:.82rem;margin-bottom:.3rem">Glow</p>
+        <p class="annotation" style="margin-top:.2rem">Hero CTA button hover</p>
+        <code class="code" style="display:block;margin-top:.5rem">shadow-glow</code>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── 8. RADIUS ─── -->
+  <section class="section" id="radius">
+    <p class="section-label">08 · Visual</p>
+    <h2 class="section-title">Border Radius</h2>
+    <p class="section-desc">A dual-radius system: sharp <code class="code">rounded-sm</code> for buttons and forms, generous <code class="code">rounded-2xl</code> for cards and containers.</p>
+
+    <div class="grid-4" style="margin-top:1rem;align-items:end">
+      <div class="card" style="border-radius:2px;min-height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem">
+        <code class="code">rounded-sm</code>
+        <p style="font-size:.72rem;color:var(--muted-fg)">2px · Buttons, form inputs, chips</p>
+      </div>
+      <div class="card" style="border-radius:.5rem;min-height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem">
+        <code class="code">rounded-lg</code>
+        <p style="font-size:.72rem;color:var(--muted-fg)">8px · Small nested elements</p>
+      </div>
+      <div class="card" style="border-radius:1rem;min-height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem">
+        <code class="code">rounded-2xl</code>
+        <p style="font-size:.72rem;color:var(--muted-fg)">16px · Cards, panels, dialogs</p>
+      </div>
+      <div class="card" style="border-radius:9999px;min-height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem">
+        <code class="code">rounded-full</code>
+        <p style="font-size:.72rem;color:var(--muted-fg)">Pill buttons, avatars, progress bars</p>
+      </div>
+    </div>
+
+    <div class="usage-rule" style="margin-top:1.5rem"><span class="do-tag do">RULE</span> Public-facing CTA buttons use <code class="code">rounded-sm</code> (sharp). Internal dashboard action buttons use <code class="code">rounded-full</code> (pill). Never mix within a single page section.</div>
+  </section>
+
+
+  <!-- ─── 9. BUTTONS ─── -->
+  <section class="section" id="buttons">
+    <p class="section-label">09 · Components</p>
+    <h2 class="section-title">Buttons</h2>
+    <p class="section-desc">Button text is always uppercase, semibold, with generous letter spacing. Sizes: large (h-14), medium (h-12), default (h-11), small (h-9). Radius depends on context.</p>
+
+    <div class="subsection-title">Variants</div>
+    <div class="card" style="margin-top:.75rem">
+      <div class="flex-row" style="margin-bottom:1.5rem">
+        <div>
+          <button class="btn btn-primary btn-md">Begin Your Wishlist →</button>
+          <p class="annotation" style="margin-top:.4rem">Primary (Accent gold) · Public CTAs</p>
+          <code class="code" style="margin-top:.3rem;display:block">bg-accent text-accent-foreground hover:bg-accent/90</code>
+        </div>
+        <div>
+          <button class="btn btn-dark btn-md">Create a Wishlist →</button>
+          <p class="annotation" style="margin-top:.4rem">Dark (Foreground) · Secondary actions on light bg</p>
+          <code class="code" style="margin-top:.3rem;display:block">bg-foreground text-background hover:bg-foreground/90</code>
+        </div>
+      </div>
+      <div class="flex-row" style="margin-bottom:1.5rem">
+        <div>
+          <button class="btn btn-outline btn-md">See Pricing</button>
+          <p class="annotation" style="margin-top:.4rem">Outline · Tertiary / companion to primary</p>
+          <code class="code" style="margin-top:.3rem;display:block">variant="outline"</code>
+        </div>
+        <div>
+          <button class="btn btn-ghost btn-md">← Back</button>
+          <p class="annotation" style="margin-top:.4rem">Ghost · Navigation, cancel, low-emphasis</p>
+          <code class="code" style="margin-top:.3rem;display:block">variant="ghost"</code>
+        </div>
+        <div>
+          <button class="btn btn-hero btn-md btn-pill">New Plan +</button>
+          <p class="annotation" style="margin-top:.4rem">Gradient hero · Dashboard CTAs, "New" buttons</p>
+          <code class="code" style="margin-top:.3rem;display:block">bg-gradient-hero shadow-pop rounded-full</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">On Dark Background</div>
+    <div style="background:var(--gradient-ink);border-radius:1rem;padding:2rem;margin-top:.75rem">
+      <div class="flex-row">
+        <button class="btn btn-primary btn-md">Begin Your Wishlist →</button>
+        <button class="btn btn-outline-inv btn-md">I am here to gift</button>
+      </div>
+      <p style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:1rem">On dark: primary uses gold accent. Secondary uses border-primary-foreground/35 outline.</p>
+    </div>
+
+    <div class="subsection-title">Sizes</div>
+    <div class="card card-sm" style="margin-top:.75rem">
+      <div class="flex-row" style="align-items:flex-end">
+        <div style="text-align:center">
+          <button class="btn btn-primary" style="height:3.5rem;padding:0 3rem">Large h-14</button>
+          <p class="annotation" style="margin-top:.4rem">h-14 px-10 · Hero CTAs</p>
+        </div>
+        <div style="text-align:center">
+          <button class="btn btn-primary" style="height:3rem;padding:0 2.5rem">Medium h-12</button>
+          <p class="annotation" style="margin-top:.4rem">h-12 px-10 · Section CTAs</p>
+        </div>
+        <div style="text-align:center">
+          <button class="btn btn-primary" style="height:2.75rem;padding:0 2rem">Default h-11</button>
+          <p class="annotation" style="margin-top:.4rem">h-11 px-8 · Standard</p>
+        </div>
+        <div style="text-align:center">
+          <button class="btn btn-outline" style="height:2.25rem;padding:0 1.25rem;font-size:.6rem">Small h-9</button>
+          <p class="annotation" style="margin-top:.4rem">h-9 px-5 · Compact UI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── 10. CARDS ─── -->
+  <section class="section" id="cards">
+    <p class="section-label">10 · Components</p>
+    <h2 class="section-title">Cards</h2>
+    <p class="section-desc">Cards use a consistent cream off-white background, 1px warm border, and 16px radius. Hover state lifts slightly with shadow-card.</p>
+
+    <div class="grid-3" style="margin-top:1rem">
+      <!-- Standard card -->
+      <div class="card" style="transition:all .2s">
+        <p style="font-family:var(--font-display);font-size:1.25rem;color:var(--primary);margin-bottom:.4rem">Card Title</p>
+        <p style="font-size:.82rem;color:var(--muted-fg);font-weight:300;line-height:1.6">Description text in Inter Light. Warm, readable, never clipped.</p>
+      </div>
+
+      <!-- Highlighted card -->
+      <div class="card" style="border-color:var(--primary);border-width:2px;background:hsl(351,84%,21%,0.04)">
+        <div style="font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.5rem;display:flex;align-items:center;gap:.3rem">
+          ✦ Featured
+        </div>
+        <p style="font-family:var(--font-display);font-size:1.25rem;color:var(--primary);margin-bottom:.4rem">Featured Card</p>
+        <p style="font-size:.82rem;color:var(--muted-fg);font-weight:300">Double border + primary bg tint. Used for "Popular" plan.</p>
+      </div>
+
+      <!-- Dark card -->
+      <div style="background:var(--primary);border-radius:1rem;padding:1.5rem">
+        <p style="font-family:var(--font-display);font-size:1.25rem;color:#fff;margin-bottom:.4rem">Dark Card</p>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.6);font-weight:300">Used sparingly for premium emphasis — testimonials, CTAs.</p>
+      </div>
+    </div>
+
+    <div class="subsection-title">Card Anatomy</div>
+    <div class="code-block" style="margin-top:.75rem">&lt;div <span class="kw">className</span>=<span class="st">"bg-card border border-border rounded-2xl p-6 hover:border-primary/40 hover:shadow-card hover:-translate-y-0.5 transition-all"</span>&gt;<br/>  &lt;!-- content --&gt;<br/>&lt;/div&gt;</div>
+
+    <div class="subsection-title" style="margin-top:2rem">Feature Card (3-col strip)</div>
+    <div class="grid-3" style="margin-top:.75rem">
+      {['Curate', 'Share', 'Receive'].map((label, i) => (
+      <div class="card" style="text-align:center;padding:2rem 1.5rem">
+        <div style="height:3.5rem;width:3.5rem;border-radius:9999px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <p style="font-family:var(--font-display);font-size:2rem;color:var(--primary);margin-bottom:.5rem">Curate</p>
+        <p style="font-size:.82rem;color:var(--muted-fg);font-weight:300;line-height:1.6">Compose a list of wishes — gifts, experiences, or a heartfelt note.</p>
+      </div>
+      ))}
+    </div>
+  </section>
+
+
+  <!-- ─── 11. FORMS ─── -->
+  <section class="section" id="forms">
+    <p class="section-label">11 · Components</p>
+    <h2 class="section-title">Forms & Inputs</h2>
+    <p class="section-desc">All inputs use 12px border-radius, h-11/h-12 height, warm border. Labels are Inter 500 at 13px. Focus ring is maroon at 8% opacity.</p>
+
+    <div class="card" style="max-width:480px;margin-top:1rem">
+      <div style="margin-bottom:1.25rem">
+        <label style="display:block;font-size:.82rem;font-weight:500;margin-bottom:.4rem;color:var(--foreground)">Email address <span style="color:var(--destructive)">*</span></label>
+        <input class="input-demo" type="email" placeholder="priya@gmail.com" />
+      </div>
+      <div style="margin-bottom:1.25rem">
+        <label style="display:block;font-size:.82rem;font-weight:500;margin-bottom:.4rem;color:var(--foreground)">Event date <span style="color:var(--destructive)">*</span></label>
+        <input class="input-demo" type="date" />
+      </div>
+      <div style="margin-bottom:1.25rem">
+        <label style="display:block;font-size:.82rem;font-weight:500;margin-bottom:.4rem;color:var(--foreground)">A note for your guests <span style="color:var(--muted-fg);font-weight:300;font-size:.75rem">(optional)</span></label>
+        <textarea class="input-demo" rows="3" placeholder="So glad you're here…" style="height:auto;padding:.7rem .875rem;resize:none"></textarea>
+      </div>
+      <button class="btn btn-primary btn-md" style="width:100%;justify-content:center">Continue →</button>
+    </div>
+
+    <div class="code-block" style="margin-top:1rem"><span class="cm">// Standard input classes</span><br/>
+<span class="kw">className</span>=<span class="st">"h-11 rounded-xl border border-input bg-background px-3 text-sm focus:ring-2 focus:ring-ring"</span><br/><br/>
+<span class="cm">// Label</span><br/>
+<span class="kw">className</span>=<span class="st">"text-sm font-medium"</span></div>
+  </section>
+
+
+  <!-- ─── 12. BADGES ─── -->
+  <section class="section" id="badges">
+    <p class="section-label">12 · Components</p>
+    <h2 class="section-title">Badges, Tags & Chips</h2>
+
+    <div class="flex-row" style="margin-top:1rem;flex-wrap:wrap">
+      <div>
+        <span class="badge badge-accent">Most Popular</span>
+        <p class="annotation" style="margin-top:.4rem">Gold badge · Featured plan, recommended</p>
+      </div>
+      <div>
+        <span class="badge badge-primary">Shared</span>
+        <p class="annotation" style="margin-top:.4rem">Primary badge · Published state</p>
+      </div>
+      <div>
+        <span class="badge badge-muted">Custom</span>
+        <p class="annotation" style="margin-top:.4rem">Muted badge · User-created tasks</p>
+      </div>
+      <div>
+        <span class="chip">Decoration</span>
+        <p class="annotation" style="margin-top:.4rem">Chip · Service tags, categories</p>
+      </div>
+      <div>
+        <span class="chip" style="border-color:hsl(351,84%,21%,.2);color:var(--primary);background:hsl(351,84%,21%,.06)">Most Wanted</span>
+        <p class="annotation" style="margin-top:.4rem">Chip (priority) · Primary tint</p>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:1.5rem">Progress Bar</div>
+    <div style="max-width:320px;margin-top:.75rem">
+      <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted-fg);margin-bottom:.4rem">
+        <span>7 of 12 tasks complete</span><span>58%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:58%"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── 13. DIVIDERS ─── -->
+  <section class="section" id="dividers">
+    <p class="section-label">13 · Components</p>
+    <h2 class="section-title">Dividers & Separators</h2>
+    <p class="section-desc">The signature gold hairline divider with a central ♦ is used in every hero section and key CTA. It is intentional — the ♦ character, not a Diamond icon component.</p>
+
+    <div class="card" style="margin-top:1rem">
+      <p style="font-size:.72rem;color:var(--muted-fg);margin-bottom:1.5rem">Light background</p>
+      <div class="gold-divider">
+        <div class="line"></div>
+        <span class="diamond">♦</span>
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <div style="background:var(--gradient-ink);border-radius:1rem;padding:2rem;margin-top:.75rem">
+      <p style="font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:1.5rem">Dark background (hero)</p>
+      <div class="gold-divider gold-divider-dark">
+        <div class="line"></div>
+        <span class="diamond">♦</span>
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:1rem"><span class="cm">/* Gold hairline + diamond divider — exact pattern used in every hero */</span><br/>
+&lt;div <span class="kw">className</span>=<span class="st">"flex items-center justify-center gap-5 mb-8"</span>&gt;<br/>
+  &lt;div <span class="kw">className</span>=<span class="st">"h-px w-16 md:w-24"</span><br/>
+       <span class="kw">style</span>={{ background: <span class="st">"hsl(var(--accent)/0.55)"</span> }} /&gt;<br/>
+  &lt;span <span class="kw">className</span>=<span class="st">"text-accent text-[10px]"</span>&gt;♦&lt;/span&gt;<br/>
+  &lt;div <span class="kw">className</span>=<span class="st">"h-px w-16 md:w-24"</span><br/>
+       <span class="kw">style</span>={{ background: <span class="st">"hsl(var(--accent)/0.55)"</span> }} /&gt;<br/>
+&lt;/div&gt;</div>
+
+    <div class="subsection-title">Section Divider (plain)</div>
+    <p style="font-size:.82rem;color:var(--muted-fg);margin-bottom:.75rem">Used between major page sections</p>
+    <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0" />
+    <div class="code-block"><span class="cm">// Between page sections</span><br/>
+<span class="kw">className</span>=<span class="st">"border-t border-border"</span></div>
+  </section>
+
+
+  <!-- ─── 14. SECTION LABELS ─── -->
+  <section class="section" id="labels">
+    <p class="section-label">14 · Components</p>
+    <h2 class="section-title">Section Labels (Eyebrows)</h2>
+    <p class="section-desc">Eyebrow labels appear above section headings to set context. They use the gold accent color and extreme letter-spacing.</p>
+
+    <div class="grid-2" style="margin-top:1rem">
+      <div class="card" style="text-align:center">
+        <p style="font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:.75rem">On light bg — muted</p>
+        <div class="eyebrow">
+          <div class="el"></div>
+          For every occasion
+          <div class="el"></div>
+        </div>
+        <p style="font-family:var(--font-display);font-size:1.75rem;color:var(--primary)">Section Heading</p>
+      </div>
+      <div style="background:var(--gradient-ink);border-radius:1rem;padding:2rem;text-align:center">
+        <p style="font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.25rem">Real people · Real celebrations</p>
+        <p style="font-family:var(--font-display);font-size:1.75rem;color:#fff">Hero Eyebrow</p>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:1rem"><span class="cm">// Light background eyebrow (used in section body)</span><br/>
+&lt;div <span class="kw">className</span>=<span class="st">"flex items-center justify-center gap-5 mb-7"</span>&gt;<br/>
+  &lt;div <span class="kw">className</span>=<span class="st">"h-px w-14"</span> style={{ background: <span class="st">"hsl(var(--accent)/0.5)"</span> }} /&gt;<br/>
+  &lt;span <span class="kw">className</span>=<span class="st">"text-[10px] uppercase tracking-[0.38em] text-muted-foreground"</span>&gt;For every occasion&lt;/span&gt;<br/>
+  &lt;div <span class="kw">className</span>=<span class="st">"h-px w-14"</span> style={{ background: <span class="st">"hsl(var(--accent)/0.5)"</span> }} /&gt;<br/>
+&lt;/div&gt;<br/><br/>
+<span class="cm">// Hero eyebrow (dark background)</span><br/>
+&lt;p <span class="kw">className</span>=<span class="st">"text-[10px] uppercase tracking-[0.38em] text-primary-foreground/50 mb-5"</span>&gt;</div>
+  </section>
+
+
+  <!-- ─── 15. ICONS ─── -->
+  <section class="section" id="icons">
+    <p class="section-label">15 · Components</p>
+    <h2 class="section-title">Iconography</h2>
+    <p class="section-desc">Pickabuuu uses Lucide icons exclusively. They should always feel light and editorial — never filled, never bold.</p>
+
+    <div class="card" style="margin-top:1rem">
+      <div class="grid-4" style="gap:.75rem">
+        <!-- Icons rendered as inline SVG for demo -->
+        <div style="text-align:center;padding:1rem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="hsl(351,84%,21%)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto .5rem"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <code class="code">Gift</code>
+          <p style="font-size:.62rem;color:var(--muted-fg);margin-top:.2rem">strokeWidth 1.25</p>
+        </div>
+        <div style="text-align:center;padding:1rem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="hsl(351,84%,21%)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto .5rem"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <code class="code">Heart</code>
+          <p style="font-size:.62rem;color:var(--muted-fg);margin-top:.2rem">strokeWidth 1.25</p>
+        </div>
+        <div style="text-align:center;padding:1rem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="hsl(351,84%,21%)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto .5rem"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <code class="code">Star</code>
+          <p style="font-size:.62rem;color:var(--muted-fg);margin-top:.2rem">strokeWidth 1.5</p>
+        </div>
+        <div style="text-align:center;padding:1rem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="hsl(39,54%,50%)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto .5rem"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <code class="code">text-accent</code>
+          <p style="font-size:.62rem;color:var(--muted-fg);margin-top:.2rem">Gold icons (accent)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:1rem">
+      <div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Use <code class="code">strokeWidth={1.25}</code> for large feature icons (48px+)</div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Use <code class="code">strokeWidth={1.5}</code> for standard UI icons (20–28px)</div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Color icons with <code class="code">text-primary</code> on light, <code class="code">text-accent</code> for gold moments</div>
+      </div>
+      <div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use <code class="code">fill-*</code> on icons — Pickabuuu icons are always outlined</div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use <code class="code">strokeWidth={2}</code> or higher — icons will look too heavy</div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Mix icon libraries — Lucide only, no Heroicons or Material</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── 16. HERO SECTION ─── -->
+  <section class="section" id="hero">
+    <p class="section-label">16 · Patterns</p>
+    <h2 class="section-title">Hero Section Anatomy</h2>
+    <p class="section-desc">Every page hero follows a strict 8-element structure. The pattern is consistent across all public-facing pages.</p>
+
+    <div class="hero-preview">
+      <!-- Top divider -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:1.25rem;margin-bottom:2rem">
+        <div style="height:1px;width:6rem;background:linear-gradient(90deg,transparent,hsl(39,54%,50%,.55),transparent)"></div>
+        <span style="color:hsl(39,54%,50%);font-size:.6rem">♦</span>
+        <div style="height:1px;width:6rem;background:linear-gradient(90deg,transparent,hsl(39,54%,50%,.55),transparent)"></div>
+      </div>
+      <!-- Eyebrow -->
+      <p style="font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:1.25rem">Pickabuuu · Origin</p>
+      <!-- H1 -->
+      <h1 style="font-family:'Marcellus',serif;font-size:3rem;color:#fff;line-height:1.05;margin-bottom:.2rem">Our</h1>
+      <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:3rem;color:hsl(39,54%,50%);display:block;margin-bottom:1.5rem">Story.</span>
+      <!-- Body -->
+      <p style="color:rgba(255,255,255,.6);font-weight:300;font-size:.95rem;max-width:420px;margin:0 auto 2rem">One clear sentence that sets context for the page below.</p>
+      <!-- Bottom divider -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:1.25rem">
+        <div style="height:1px;width:6rem;background:linear-gradient(90deg,transparent,hsl(39,54%,50%,.55),transparent)"></div>
+        <span style="color:hsl(39,54%,50%);font-size:.6rem">♦</span>
+        <div style="height:1px;width:6rem;background:linear-gradient(90deg,transparent,hsl(39,54%,50%,.55),transparent)"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <p style="font-weight:600;font-size:.82rem;margin-bottom:1rem">Hero Section Structure (in order)</p>
+      <ol style="list-style:none;counter-reset:steps;display:flex;flex-direction:column;gap:.6rem">
+        <li style="display:flex;align-items:flex-start;gap:.75rem"><span style="font-family:'Courier New',monospace;font-size:.68rem;color:var(--accent);font-weight:700;min-width:1.5rem">1.</span><span style="font-size:.82rem"><code class="code">bg-gradient-ink</code> + <code class="code">bg-motif opacity-[0.06]</code> absolute overlay</span></li>
+        <li style="display:flex;align-items:flex-start;gap:.75rem"><span style="font-family:'Courier New',monospace;font-size:.68rem;color:var(--accent);font-weight:700;min-width:1.5rem">2.</span><span style="font-size:.82rem">Top gold ♦ hairline divider</span></li>
+        <li style="display:flex;align-items:flex-start;gap:.75rem"><span style="font-family:'Courier New',monospace;font-size:.68rem;color:var(--accent);font-weight:700;min-width:1.5rem">3.</span><span style="font-size:.82rem">Eyebrow: <code class="code">text-[10px] uppercase tracking-[0.38em] text-primary-foreground/50</code></span></li>
+        <li style="display:flex;align-items:flex-start;gap:.75rem"><span style="font-family:'Courier New',monospace;font-size:.68rem;color:var(--accent);font-weight:700;min-width:1.5rem">4.</span><span style="font-size:.82rem">H1: Marcellus block + Cormorant italic accent on next line in gold</span></li>
+        <li style="display:flex;align-items:flex-start;gap:.75rem"><span style="font-family:'Courier New',monospace;font-size:.68rem;color:var(--accent);font-weight:700;min-width:1.5rem">5.</span><span style="font-size:.82rem">Body: one sentence, <code class="code">text-primary-foreground/60 font-light</code></span></li>
+        <li style="display:flex;align-items:flex-start;gap:.75rem"><span style="font-family:'Courier New',monospace;font-size:.68rem;color:var(--accent);font-weight:700;min-width:1.5rem">6.</span><span style="font-size:.82rem">CTA buttons (optional, hero only)</span></li>
+        <li style="display:flex;align-items:flex-start;gap:.75rem"><span style="font-family:'Courier New',monospace;font-size:.68em;color:var(--accent);font-weight:700;min-width:1.5rem">7.</span><span style="font-size:.82rem">Bottom gold ♦ hairline divider</span></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ─── 17. MOTION ─── -->
+  <section class="section" id="motion">
+    <p class="section-label">17 · Patterns</p>
+    <h2 class="section-title">Motion & Animation</h2>
+    <p class="section-desc">Motion is reserved and purposeful. Nothing spins, bounces, or pulses for attention. The primary animation is a single entrance fade-up.</p>
+
+    <div class="grid-2" style="margin-top:1rem">
+      <div class="card card-sm">
+        <p style="font-weight:500;margin-bottom:.4rem">Rise In (animate-rise)</p>
+        <code class="code" style="display:block;margin-bottom:.4rem">animation: rise-in 0.6s cubic-bezier(0.22,1,0.36,1)</code>
+        <p style="font-size:.78rem;color:var(--muted-fg)">Translates Y from 16px → 0 + fades in. Applied to page sections as they mount.</p>
+      </div>
+      <div class="card card-sm">
+        <p style="font-weight:500;margin-bottom:.4rem">Hover Lift</p>
+        <code class="code" style="display:block;margin-bottom:.4rem">translateY(-2px) + shadow-card</code>
+        <p style="font-size:.78rem;color:var(--muted-fg)">Cards lift 2px on hover. Transition: 380ms cubic-bezier(0.22,1,0.36,1)</p>
+      </div>
+      <div class="card card-sm">
+        <p style="font-weight:500;margin-bottom:.4rem">Pulse (loading only)</p>
+        <div style="height:1.5rem;background:var(--secondary);border-radius:.25rem;animation:pulse 2s ease-in-out infinite;margin:.5rem 0"></div>
+        <p style="font-size:.78rem;color:var(--muted-fg)">animate-pulse on skeleton placeholders only. Never on interactive elements.</p>
+      </div>
+      <div class="card card-sm">
+        <p style="font-weight:500;margin-bottom:.4rem">Transition Duration</p>
+        <code class="code" style="display:block;margin-bottom:.4rem">transition-all duration-200</code>
+        <p style="font-size:.78rem;color:var(--muted-fg)">Color/border transitions: 150–200ms. Layout/transform: 300–380ms. Never exceed 400ms for UI interactions.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── 18. TONE ─── -->
+  <section class="section" id="tone">
+    <p class="section-label">18 · Voice</p>
+    <h2 class="section-title">Tone of Voice</h2>
+    <p class="section-desc">Pickabuuu writes like a trusted friend who understands Indian celebrations deeply — warm, specific, never corporate, never gushing.</p>
+
+    <div class="grid-3" style="margin-top:1rem">
+      <div class="card card-sm">
+        <p style="font-family:var(--font-display);font-size:1.05rem;color:var(--primary);margin-bottom:.4rem">Warm, not gushing</p>
+        <p style="font-size:.8rem;color:var(--muted-fg);font-weight:300">We care about celebrations — we don't perform excitement. No exclamation marks on product copy.</p>
+      </div>
+      <div class="card card-sm">
+        <p style="font-family:var(--font-display);font-size:1.05rem;color:var(--primary);margin-bottom:.4rem">Specific, not generic</p>
+        <p style="font-size:.8rem;color:var(--muted-fg);font-weight:300">We name things: Naamkaran, Seemantham, Griha Pravesh. We don't say "any celebration" when we can say which one.</p>
+      </div>
+      <div class="card card-sm">
+        <p style="font-family:var(--font-display);font-size:1.05rem;color:var(--primary);margin-bottom:.4rem">Confident, not pushy</p>
+        <p style="font-size:.8rem;color:var(--muted-fg);font-weight:300">We state the value plainly. No FOMO, no urgency tricks. "Begin in under a minute" — not "Sign up NOW before it's gone!"</p>
+      </div>
+    </div>
+
+    <div class="subsection-title">Copy Examples</div>
+    <div style="margin-top:.75rem;display:flex;flex-direction:column;gap:.75rem">
+
+      <div class="tone-row">
+        <div class="tone-bad">
+          <div class="tone-label">✕ Avoid</div>
+          Get amazing gifts for your special day!! Make your dreams come true with Pickabuuu!
+        </div>
+        <div class="tone-good">
+          <div class="tone-label">✓ Use</div>
+          Create a wishlist for any occasion. Share one link. Receive exactly what you wished for.
+        </div>
+      </div>
+
+      <div class="tone-row">
+        <div class="tone-bad">
+          <div class="tone-label">✕ Avoid</div>
+          Don't miss out! Your friends are already using Pickabuuu to get better gifts!
+        </div>
+        <div class="tone-good">
+          <div class="tone-label">✓ Use</div>
+          Someone we know got three identical gifts at their birthday. Three. The same one.
+        </div>
+      </div>
+
+      <div class="tone-row">
+        <div class="tone-bad">
+          <div class="tone-label">✕ Avoid</div>
+          Our platform leverages AI technology to optimise your gifting experience seamlessly.
+        </div>
+        <div class="tone-good">
+          <div class="tone-label">✓ Use</div>
+          Built for the way we actually celebrate. WhatsApp-first. Every occasion. Any product from anywhere on the internet.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="subsection-title">Writing Rules</div>
+    <div class="grid-2" style="margin-top:.75rem">
+      <div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Use full sentences with full stops, not sentence fragments</div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Write "we" and "you" — first and second person throughout</div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Name Indian occasions specifically: Naamkaran, Diwali, Seemantham</div>
+        <div class="usage-rule"><span class="do-tag do">DO</span> Use the rupee symbol ₹ for prices — never "INR" or "Rs"</div>
+      </div>
+      <div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use exclamation marks in product copy (reviews and social are OK)</div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use passive voice: "gifts will be received" → "receive exactly what you want"</div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Use jargon: "leverage", "seamless", "ecosystem", "synergy"</div>
+        <div class="usage-rule" style="border-left-color:var(--destructive)"><span class="do-tag dont">DON'T</span> Capitalise every word in headings — only the first word and proper nouns</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── 19. DO'S & DON'TS ─── -->
+  <section class="section" id="donts">
+    <p class="section-label">19 · Voice</p>
+    <h2 class="section-title">Brand Do's & Don'ts</h2>
+
+    <div class="grid-2" style="margin-top:1rem;gap:1.5rem">
+      <div>
+        <p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:hsl(120,40%,32%);margin-bottom:1rem">✓ Do</p>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <div class="usage-rule">Use the full name "Pickabuuu" with three u's always</div>
+          <div class="usage-rule">Keep hero sections dark (bg-gradient-ink)</div>
+          <div class="usage-rule">Use only Lucide icons with strokeWidth 1.25–1.5</div>
+          <div class="usage-rule">Maintain the cream background (#F6F1E8) on all light pages</div>
+          <div class="usage-rule">Use font-display (Marcellus) for all headings</div>
+          <div class="usage-rule">Apply font-accent + italic + gold only for accent words in headings</div>
+          <div class="usage-rule">Keep button text uppercase with 0.22em+ letter-spacing</div>
+          <div class="usage-rule">Always use the ♦ character (not Diamond icon) in hairline dividers</div>
+          <div class="usage-rule">Include the motif overlay (opacity 0.06) on all dark hero sections</div>
+          <div class="usage-rule">Use border-radius 2px (rounded-sm) for buttons, 16px (rounded-2xl) for cards</div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:hsl(0,65%,36%);margin-bottom:1rem">✕ Don't</p>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Abbreviate the name as "PKB", "Pickaboo", or "Pickabu"</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Use white (#fff) or black (#000) — use brand tokens</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Use any font other than Marcellus, Cormorant Garamond, or Inter</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Use Cormorant Garamond in any upright (non-italic) style</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Use Diamond icon components (removed in Session 6) — use the ♦ character</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Add more than two CTA buttons in a hero section</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Use animations that exceed 400ms or feel bouncy</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Use the gold accent as a large surface background</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Mix pill and sharp-radius buttons within the same section</div>
+          <div class="usage-rule" style="border-left-color:var(--destructive)">Use any icon library other than Lucide</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div style="border-top:1px solid var(--border);padding-top:3rem;margin-top:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+    <div>
+      <p style="font-family:var(--font-display);font-size:1.25rem;color:var(--primary)">Pickabuuu Brand Guidelines</p>
+      <p style="font-size:.75rem;color:var(--muted-fg);margin-top:.25rem">Version 1.0 · May 2026 · EyeLevel Growth Studio</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:1.25rem">
+      <div style="height:1px;width:3rem;background:linear-gradient(90deg,transparent,hsl(39,54%,50%,.5),transparent)"></div>
+      <span style="color:hsl(39,54%,50%);font-size:.6rem">♦</span>
+      <div style="height:1px;width:3rem;background:linear-gradient(90deg,transparent,hsl(39,54%,50%,.5),transparent)"></div>
+    </div>
+    <p style="font-size:.72rem;color:var(--muted-fg)">For questions: <a href="mailto:hello@eyelevelgrowth.com" style="color:var(--primary)">hello@eyelevelgrowth.com</a></p>
+  </div>
+
+</main>
+</div>
+
+<style>
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+</style>
+</body>
+</html>

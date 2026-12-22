@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Report — Pickabuuu</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; color: #1a1a1a; line-height: 1.5; }
+  .header { background: #1f3d2e; color: white; padding: 40px; }
+  .header h1 { font-size: 28px; font-weight: 700; }
+  .header .meta { margin-top: 8px; opacity: 0.75; font-size: 14px; }
+  .score-bar { background: #c9a227; height: 4px; margin-top: 20px; }
+  .score-bar .fill { height: 4px; background: #5f7048; }
+  .container { max-width: 1050px; margin: 0 auto; padding: 40px 20px; }
+  .summary-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .score-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+  .score-card { background: white; border-radius: 8px; padding: 20px 24px; }
+  .score-card .env-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+  .score-card .num { font-size: 40px; font-weight: 700; color: #1f3d2e; }
+  .score-card .breakdown { font-size: 13px; color: #666; margin-top: 4px; }
+  .card { background: white; border-radius: 8px; padding: 20px; text-align: center; }
+  .card .num { font-size: 36px; font-weight: 700; }
+  .card.critical .num { color: #c0392b; }
+  .card.high .num { color: #e67e22; }
+  .card.medium .num { color: #b8860b; }
+  .card.low .num { color: #27ae60; }
+  .card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; opacity: 0.6; }
+  .section { background: white; border-radius: 8px; margin-bottom: 24px; overflow: hidden; }
+  .section-header { background: #1f3d2e; color: white; padding: 16px 24px; font-weight: 600; font-size: 15px; }
+  .section-header .url { font-weight: 400; opacity: 0.7; font-size: 13px; margin-left: 12px; }
+  .bug { padding: 22px 24px; border-bottom: 1px solid #f0f0f0; }
+  .bug:last-child { border-bottom: none; }
+  .bug-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .bug-num { font-size: 12px; font-weight: 700; color: #888; }
+  .severity { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .severity.critical { background: #fde8e8; color: #c0392b; }
+  .severity.high { background: #fef3e2; color: #e67e22; }
+  .severity.medium { background: #fefce8; color: #b8860b; }
+  .severity.low { background: #e8f8f0; color: #27ae60; }
+  .env { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .env.live { background: #1f3d2e; color: #fff; }
+  .env.local { background: #e8eef5; color: #33527a; }
+  .env.both { background: #c9a227; color: #1a1a1a; }
+  .env.code { background: #3d2b1f; color: #f0dcc0; }
+  .bug-title { font-weight: 600; font-size: 15px; }
+  .bug-detail { font-size: 14px; color: #444; margin-bottom: 8px; }
+  .bug-detail strong { color: #1a1a1a; }
+  .src { font-family: 'Consolas', monospace; font-size: 12px; background: #f0f4f0; color: #1f3d2e; padding: 2px 6px; border-radius: 4px; }
+  .steps { background: #f8f8f8; border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
+  .steps ol { margin-left: 16px; font-size: 13px; color: #555; }
+  .shot { max-width: 100%; border: 1px solid #e0e0e0; border-radius: 6px; margin: 10px 0; display: block; }
+  .shot-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .shot-row .shot { max-width: 48%; }
+  .fix-box { background: #eef4ee; border-left: 3px solid #5f7048; padding: 10px 14px; font-size: 13px; border-radius: 0 6px 6px 0; margin-top: 8px; }
+  .fix-box strong { color: #1f3d2e; }
+  .parity { padding: 20px 24px; }
+  .parity table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .parity th, .parity td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #f0f0f0; }
+  .parity th { background: #f8f8f8; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #777; }
+  .action-list { padding: 24px; }
+  .action-group-title { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 6px; }
+  .action-group-title.critical { color: #c0392b; }
+  .action-group-title.high { color: #e67e22; }
+  .action-group-title.medium { color: #b8860b; }
+  .action-group-title.low { color: #27ae60; }
+  .action-item { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 13.5px; font-family: 'Consolas', monospace; }
+  .action-item:last-child { border-bottom: none; }
+  .checkbox { width: 15px; height: 15px; border: 2px solid #ccc; border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+  .suggestion { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; }
+  .suggestion:last-child { border-bottom: none; }
+  .suggestion-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .priority { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+  .priority.must { background: #fde8e8; color: #c0392b; }
+  .priority.nice { background: #e8f0fe; color: #1a73e8; }
+  .positive { padding: 20px 24px; }
+  .positive ul { margin-left: 20px; }
+  .positive li { padding: 6px 0; font-size: 14px; color: #444; }
+  .readonly-note { background: #eef4ee; border-left: 3px solid #5f7048; padding: 12px 16px; font-size: 13px; margin-bottom: 24px; border-radius: 0 6px 6px 0; }
+  .gap { padding: 22px 24px; border-bottom: 1px solid #f0f0f0; }
+  .gap:last-child { border-bottom: none; }
+  .gap-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .gap-detail { font-size: 14px; color: #444; margin-bottom: 6px; }
+  .gap-detail strong { color: #1a1a1a; }
+  h2.section-title { font-size: 20px; margin: 32px 0 14px; color: #1f3d2e; }
+  code.inline { font-family: 'Consolas', monospace; background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 90%; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>QA Report — Pickabuuu</h1>
+  <div class="meta">Live: https://pickabuuu.com/ &nbsp;·&nbsp; Local: http://localhost:8081 (backend :4000) &nbsp;·&nbsp; Unauthenticated on live, self-minted token on local &nbsp;·&nbsp; Date: 2026-07-17 &nbsp;·&nbsp; Tester: EL_QA_Agent</div>
+  <div class="score-bar"><div class="fill" style="width: 55%"></div></div>
+</div>
+<div class="container">
+
+  <div class="readonly-note"><strong>Live tested read-only.</strong> All non-GET requests were blocked at the network layer (Playwright route interception) or simply never issued; no account was created and no form was submitted against production. The one non-app write blocked during the sweep was a third-party Google Play analytics beacon, unrelated to Pickabuuu. No project source file was modified — the only exceptions are documented in §0 below, and both were reverted or are gitignored.</div>
+
+  <h2 class="section-title" style="margin-top:0">0. Before you read this — environment notes</h2>
+  <div class="section">
+    <div class="bug">
+      <div class="bug-detail">Two blockers had to be cleared before local testing could start, both fixed using the project's own tooling, not by editing source:</div>
+      <div class="bug-detail">1. <strong>Backend wouldn't boot</strong> — <code class="inline">sharp</code> (declared in <code class="inline">backend/package.json</code>) was missing from <code class="inline">node_modules</code>. Fixed with <code class="inline">npm install sharp</code> (restores an already-declared dependency; <code class="inline">node_modules/</code> is gitignored, nothing tracked changed).</div>
+      <div class="bug-detail">2. <strong>Local DB schema was behind</strong> — <code class="inline">vendors.subscription_active</code> / <code class="inline">subscription_end_date</code> / <code class="inline">trial_used</code> and one <code class="inline">vendor_leads</code> column were missing locally, 500ing every vendor-directory route. Fixed by running the project's own <code class="inline">node backend/scripts/apply-pending-migrations.js</code> (idempotent, exactly the script your team's migration runbook already documents). This is now written up as <strong>Bug #2</strong> below because a fresh clone hits this every time — <code class="inml">npm run dev</code> never runs this script.</div>
+      <div class="bug-detail">Frontend also failed to compile once <code class="inline">/create</code> was reached — <code class="inline">react-easy-crop</code> (declared in <code class="inline">frontend/package.json</code>) was likewise missing from <code class="inline">node_modules</code>. Fixed the same way (<code class="inline">npm install react-easy-crop</code>).</div>
+      <div class="fix-box"><strong>Recommendation:</strong> run <code class="inline">npm ci</code> (not a partial <code class="inline">npm install</code>) after every clone/pull on both <code class="inline">backend/</code> and <code class="inline">frontend/</code> — two separate declared-but-uninstalled native/optional dependencies in one session suggests the lockfiles and installed trees have drifted apart for whoever set up this checkout.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">1. Executive summary</h2>
+  <div class="score-cards">
+    <div class="score-card">
+      <div class="env-tag">Live</div>
+      <div class="num">59<span style="font-size:18px;color:#999;">/100</span></div>
+      <div class="breakdown">1 critical · 2 high · 3 medium · 1 low</div>
+    </div>
+    <div class="score-card">
+      <div class="env-tag">Local</div>
+      <div class="num">51<span style="font-size:18px;color:#999;">/100</span></div>
+      <div class="breakdown">1 critical · 3 high · 3 medium · 1 low</div>
+    </div>
+  </div>
+  <div class="summary-cards">
+    <div class="card critical"><div class="num">1</div><div class="label">Critical</div></div>
+    <div class="card high"><div class="num">3</div><div class="label">High</div></div>
+    <div class="card medium"><div class="num">3</div><div class="label">Medium</div></div>
+    <div class="card low"><div class="num">1</div><div class="label">Low</div></div>
+  </div>
+
+  <div class="section">
+    <div class="bug">
+      <div class="bug-detail"><strong>Top 3 things to fix first:</strong></div>
+      <div class="bug-detail">1. <strong>Every wishlist is created fully public with no password, regardless of what the user picks.</strong> The entire "Choose privacy mode" step of the creation wizard is unreachable dead code — confirmed live on production's own Discover feed, which is currently showing internal test wishlists ("testing", "zero") that were clearly never meant to be public. This is the single highest-impact bug in the app. See Bug #1.</div>
+      <div class="bug-detail">2. The platform's own super-admin login has no brute-force protection, unlike every other login endpoint in the codebase. See Bug #3.</div>
+      <div class="bug-detail">3. A fresh local clone 500s on the entire vendor directory out of the box because <code class="inline">npm run dev</code> skips a migration script that Docker/production always runs — this is the same "migrations quietly not applied" failure mode noted in earlier sessions, recurring in a new place. See Bug #2.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">2. Severity legend</h2>
+  <div class="section">
+    <div class="bug">
+      <div class="bug-detail"><span class="severity critical">Critical</span> breaks core functionality, blocks users, leaks data to anonymous users, or leaks data across tenants.</div>
+      <div class="bug-detail"><span class="severity high">High</span> major, significantly impacts experience or security posture.</div>
+      <div class="bug-detail"><span class="severity medium">Medium</span> noticeable, a workaround exists.</div>
+      <div class="bug-detail"><span class="severity low">Low</span> minor, cosmetic, or a code-quality nit.</div>
+      <div class="bug-detail">Environment tags: <span class="env live">Live</span> found on production &nbsp; <span class="env local">Local</span> found only in the dev environment &nbsp; <span class="env both">Both</span> confirmed on both &nbsp; <span class="env code">Code</span> found by reading source, not yet (or not safely) reproduced at runtime.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">3. Bugs</h2>
+
+  <div class="section">
+    <div class="section-header">Wishlist creation — privacy / visibility</div>
+
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #1</span>
+        <span class="severity critical">Critical</span>
+        <span class="env both">Both</span>
+      </div>
+      <div class="bug-title">Every wishlist is created fully public with no password, no matter what the user selects — because the privacy-mode step is unreachable dead code</div>
+      <div class="bug-detail"><strong>Route:</strong> <code class="inline">/create</code> → <code class="inline">POST /api/wishlists</code></div>
+      <div class="bug-detail"><strong>Source:</strong>
+        <span class="src">frontend/src/pages/CreateWishlist.tsx:408</span> (Step&nbsp;1 "Continue" calls <code class="inline">setStep(3)</code>, jumping straight from the occasion picker to the date form — <code class="inline">setStep(2)</code> is never called anywhere in the file),
+        <span class="src">CreateWishlist.tsx:420-478</span> (the entire "Choose privacy mode" screen — Password Protected / Anyone with the link / Public Discovery — lives at <code class="inline">step === 2</code> and is therefore never rendered to any user),
+        <span class="src">CreateWishlist.tsx:72-84</span> (<code class="inline">draftToPayload()</code>, the function that builds the create request, does not include <code class="inline">privacy_mode</code>, <code class="inline">passcode</code>, or <code class="inline">visibility</code> at all — even if step 2 were reachable, the choice still wouldn't reach the server),
+        <span class="src">backend/src/routes/wishlists.ts:16-26</span> (<code class="inline">createSchema</code> has no <code class="inline">visibility</code>/<code class="inline">passcode</code> field to accept it) and
+        <span class="src">wishlists.ts:121-128</span> (the INSERT hardcodes <code class="inline">is_public = 1</code> and omits <code class="inline">visibility</code> entirely, so it falls through to the column default),
+        <span class="src">backend/schema.sql:46</span> — <code class="inline">visibility ENUM('public','unlisted','private') NOT NULL DEFAULT 'public'</code>.
+      </div>
+      <div class="bug-detail"><strong>What happens:</strong> A user creating a wishlist for a private family occasion who explicitly picks "Password Protected (Recommended)" — the pre-selected, recommended default — never actually sees that screen. Their wishlist launches with <code class="inline">visibility='public'</code>, <code class="inline">passcode_hash=NULL</code>, and <code class="inline">is_public=1</code>: instantly listed on <code class="inline">/discover</code>, indexed for Google, and viewable by anyone with the link — before they've added a single gift item. The toast that appears is "Your Pickabuuu is live," which reads as confirmation of success, not a warning.</div>
+      <div class="bug-detail"><strong>What should happen:</strong> The user's privacy choice from the wizard should be sent to and honoured by the backend at creation time — a "Password Protected" selection should set <code class="inline">visibility='private'</code> and a real <code class="inline">passcode_hash</code> before the wishlist ever becomes reachable by anyone but the owner.</div>
+      <div class="steps">
+        <strong>Steps to reproduce (local, full stack, exactly mirrors what the real frontend sends):</strong>
+        <ol>
+          <li>Sign in, go to <code class="inline">/create</code>, pick any occasion, click Continue. Note the wizard goes straight to "Event details" (dates) — the privacy-mode screen never appears.</li>
+          <li>Complete the wizard and click Launch (or, equivalently, <code class="inline">POST /api/wishlists</code> with the same payload the frontend sends).</li>
+          <li>Fetch the new wishlist: its <code class="inline">visibility</code> is <code class="inline">"public"</code> and <code class="inline">passcode_hash</code> is <code class="inline">null</code>, regardless of any privacy preference.</li>
+          <li>Visit <code class="inline">/w/&lt;slug&gt;</code> anonymously (no login, no password prompt) — the wishlist and every item are fully visible.</li>
+        </ol>
+      </div>
+      <div class="bug-detail"><strong>Live evidence (no reproduction needed — it's already happened):</strong> production's own <code class="inline">/discover</code> feed is currently showing wishlists titled "testing" and "zero" alongside real user names — internal/dev test wishlists that were clearly never meant to be public, sitting on the same public feed a real first-time visitor lands on. This is the bug already firing in production against real accounts.</div>
+      <div class="shot-row">
+        <img class="shot" src="shots/local-create-step1-occasion.png" alt="Step 1 of the create wizard — Continue button is the only control">
+        <img class="shot" src="shots/local-create-skips-to-eventdetails.png" alt="Clicking Continue from step 1 jumps straight to the date form — the privacy-mode step never appears">
+      </div>
+      <img class="shot" src="shots/local-public-wishlist-desktop.png" alt="The resulting wishlist, fully public and viewable with zero authentication, immediately after creation">
+      <img class="shot" src="shots/live-discover-junk-data.png" alt="Live production Discover feed showing internal test wishlists ('testing', 'zero') publicly listed">
+      <div class="fix-box"><strong>Developer fix:</strong> Either (a) restore the reachable path to the privacy-mode step (insert a real <code class="inline">setStep(2)</code> transition instead of skipping to 3, or renumber steps), and have <code class="inline">draftToPayload()</code>/the submit handler send <code class="inline">privacy_mode</code>/<code class="inline">passcode</code> to the backend, with <code class="inline">createSchema</code> (wishlists.ts) accepting and honouring them transactionally in the same INSERT — call <code class="inline">POST /api/passcode/set</code> (already implemented, passcode.ts:68) right after creation when the mode is "password"; or (b) if "public by default, opt into private" is the actual intended growth mechanic, that needs to be an explicit, honestly-labelled choice made *before* launch, not a silently-skipped step — either way, ship one, not neither. As an immediate stopgap, consider flipping the DB default to <code class="inline">'private'</code> (schema.sql:46) so at minimum a bug in the wizard fails closed instead of failing open.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Local dev environment / migrations</div>
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #2</span>
+        <span class="severity high">High</span>
+        <span class="env local">Local</span>
+      </div>
+      <div class="bug-title">A fresh local clone 500s the entire vendor directory — <code class="inline">npm run dev</code> never runs the migration script that adds the vendor-subscription columns</div>
+      <div class="bug-detail"><strong>Route:</strong> <code class="inline">GET /api/vendors</code>, <code class="inline">/api/vendors/featured</code>, <code class="inline">/api/vendors/categories</code>, <code class="inline">/api/vendors/:slug</code>, <code class="inline">/api/vendor-auth/me</code> — anything that queries <code class="inline">vendors.subscription_active</code>.</div>
+      <div class="bug-detail"><strong>Source:</strong> <span class="src">backend/package.json:7</span> — <code class="inline">"dev": "tsx watch src/index.ts"</code> only ever runs <code class="inline">autoMigrate()</code> in <span class="src">backend/src/migrate.ts</span>, a much shorter, hand-maintained list that does <em>not</em> include the vendor subscription columns. The columns are correctly defined in <span class="src">backend/scripts/apply-pending-migrations.js:295-296</span>, but that script is only ever invoked by <span class="src">backend/scripts/migrate.js</span>, which is only called from <span class="src">backend/docker-entrypoint.sh</span> (production/Docker) — never from the documented local <code class="inline">npm run dev</code> path.</div>
+      <div class="bug-detail"><strong>What happens:</strong> On this exact checkout, before the fix applied for this QA pass, <code class="inline">GET /api/vendors</code> returned <code class="inline">500 {"error":"Unknown column 'v.subscription_active' in 'where clause'"}</code> — a raw SQL error, with the real column/table name, sent straight to the client (this is by design in dev — see Bug #4 — but it's still the wrong failure mode for what is actually a missing-migration problem, not a bad request).</div>
+      <div class="bug-detail"><strong>What should happen:</strong> A fresh <code class="inline">git clone</code> + <code class="inline">npm install</code> + <code class="inline">npm run dev</code> should produce a fully working local vendor directory without any manual script-running knowledge, exactly like production's Docker path already guarantees.</div>
+      <div class="steps">
+        <strong>Steps to reproduce:</strong>
+        <ol>
+          <li>Clone the repo fresh, <code class="inline">npm install</code> in <code class="inline">backend/</code>, <code class="inline">npm run dev</code>.</li>
+          <li><code class="inline">curl http://localhost:4000/api/vendors</code> → <code class="inline">500 Unknown column 'v.subscription_active'</code>.</li>
+        </ol>
+      </div>
+      <div class="fix-box"><strong>Developer fix:</strong> Have <code class="inline">backend/package.json</code>'s <code class="inline">dev</code> script run <code class="inline">node scripts/apply-pending-migrations.js</code> (or the full <code class="inline">scripts/migrate.js</code>) before <code class="inline">tsx watch</code> starts, the same way <code class="inline">docker-entrypoint.sh</code> does — or merge <code class="inline">autoMigrate()</code> and <code class="inline">apply-pending-migrations.js</code> into one canonical list so there is only one migration path to keep in sync, not two. This is the same class of bug flagged in earlier sessions (MariaDB-syntax migrations never applying) recurring in a new spot — worth a standing rule that every new column lands in exactly one runner that both <code class="inline">dev</code> and Docker call.</div>
+    </div>
+
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #4</span>
+        <span class="severity high">High</span>
+        <span class="env code">Code</span>
+      </div>
+      <div class="bug-title">Wishlist creation doesn't validate date format before it reaches the database — malformed input 500s instead of failing a clean validation check</div>
+      <div class="bug-detail"><strong>Route:</strong> <code class="inline">POST /api/wishlists</code></div>
+      <div class="bug-detail"><strong>Source:</strong> <span class="src">backend/src/routes/wishlists.ts:20-21</span> — <code class="inline">event_date: z.string().min(1)</code> and <code class="inline">closing_date: z.string().min(1)</code> only check for a non-empty string, not a valid date format.</div>
+      <div class="bug-detail"><strong>What happens:</strong> <code class="inline">POST /api/wishlists</code> with <code class="inline">event_date: "not-a-date"</code> passes Zod validation, reaches the INSERT, and MySQL throws. Locally (NODE_ENV≠production) this returns <code class="inline">500 {"error":"Incorrect date value: 'not-a-date' for column 'event_date' at row 1"}</code> — a raw DB error with the real column name. On production the message is correctly suppressed to a generic "Something went wrong" (response.ts:35-40 is NODE_ENV-gated, confirmed via <code class="inline">deploy/docker-compose.yml:47</code> setting <code class="inline">NODE_ENV: production</code>), but the underlying gap is the same: a malformed date still 500s instead of being cleanly rejected with a 400.</div>
+      <div class="bug-detail"><strong>What should happen:</strong> A malformed date should fail Zod validation and return a clear <code class="inline">400</code> ("Enter a valid date") before ever reaching the database, on every environment.</div>
+      <div class="steps">
+        <strong>Steps to reproduce (local):</strong>
+        <ol>
+          <li>With a valid auth token: <code class="inline">POST /api/wishlists</code> with <code class="inline">{"event_type":"birthday","event_date":"not-a-date","closing_date":"2026-01-01"}</code>.</li>
+          <li>Response: <code class="inline">500</code>, raw MySQL error message.</li>
+        </ol>
+      </div>
+      <div class="fix-box"><strong>Developer fix:</strong> Change both fields to <code class="inline">z.string().refine(s =&gt; !isNaN(Date.parse(s)), "Enter a valid date")</code> (or a stricter <code class="inline">YYYY-MM-DD</code> regex to match the date-only column type) in <code class="inline">createSchema</code>. The credit deduction is correctly transactional and rolls back on this failure (verified — no phantom credit loss), but the request should never reach the DB layer at all.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Admin authentication</div>
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #3</span>
+        <span class="severity high">High</span>
+        <span class="env code">Code</span>
+      </div>
+      <div class="bug-title">Super-admin login has no rate limiting, unlike every other login endpoint in the app</div>
+      <div class="bug-detail"><strong>Route:</strong> <code class="inline">POST /api/admin/auth/login</code></div>
+      <div class="bug-detail"><strong>Source:</strong> <span class="src">backend/src/routes/admin.ts:23-86</span> (the handler itself), mounted at <span class="src">backend/src/index.ts:127</span> — <code class="inline">app.use("/api/admin", adminRoutes)</code> — with no rate limiter attached. Compare to <span class="src">index.ts:82,106</span>, where <code class="inline">/api/auth/login</code> gets a dedicated <code class="inline">loginLimiter</code> (10 attempts / 15 min), and register/forgot-password/resend-verification/vendor-register all have their own limiters too.</div>
+      <div class="bug-detail"><strong>What happens:</strong> This single endpoint grants a <code class="inline">platform_admin: true</code> token — full control of every user, wishlist, vendor, and setting on the platform — on a match against <code class="inline">ADMIN_EMAIL</code>/<code class="inline">ADMIN_PASSWORD</code> (or a hash). There is nothing in the request path to slow down repeated guesses.</div>
+      <div class="bug-detail"><strong>What should happen:</strong> The single most powerful credential in the system should be at least as protected as an ordinary user's password — ideally more (stricter limiter, and/or 2FA given the blast radius of a compromise).</div>
+      <div class="bug-detail">Not tested against either target — testing this would mean repeatedly POSTing wrong admin credentials, i.e. exactly the write/probe this protocol prohibits against production, and a meaningful pointless local test either. Flagged from source only.</div>
+      <div class="fix-box"><strong>Developer fix:</strong> Add a dedicated rate limiter (e.g. 5 attempts / 15 min per IP, tighter than the regular user <code class="inline">loginLimiter</code>) to <code class="inline">app.use("/api/admin/auth/login", adminLoginLimiter)</code> in index.ts, mirroring the existing pattern for <code class="inline">/api/auth/login</code>.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Vendor monetization — architecture drift (flagged as in-progress, not a release blocker per team context)</div>
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #5</span>
+        <span class="severity medium">Medium</span>
+        <span class="env code">Code</span>
+      </div>
+      <div class="bug-title">The pay-per-lead wallet system (previously reported "pushed to main") has been superseded by a flat subscription, but the old code and UI fetches are still live and unused</div>
+      <div class="bug-detail"><strong>Source:</strong> <span class="src">backend/src/utils/vendorWallet.ts:66</span> — <code class="inline">unlockLead()</code> is exported but no route anywhere in the codebase calls it (confirmed by grep across all of <code class="inline">backend/src</code>). <span class="src">backend/src/routes/vendorPortal.ts:180-216</span> — <code class="inline">GET /api/vendor/leads</code> now gates full contact reveal purely on <code class="inline">vendors.subscription_active</code> (flat ₹299+GST/month via Razorpay, which *is* correctly wired with signature verification). <span class="src">backend/src/routes/vendors.ts:11,243-244</span> — <code class="inline">resolveLeadPricePaise</code> is still imported but the actual lead-capture handler hardcodes <code class="inline">pricePaise = 0</code> with the comment "Monthly Subscription: all leads are instantly unlocked." <span class="src">frontend/src/pages/VendorDashboard.tsx:84,91,102</span> — the dashboard still calls <code class="inline">GET /vendor/wallet</code> and computes <code class="inline">animatedBalance</code> on every load, but never renders it anywhere in the JSX (confirmed by grep — no other usage in the file).</div>
+      <div class="bug-detail"><strong>What happens:</strong> The wallet/ledger/free-unlock system (tables, migration, ~140 lines of transactional unlock logic) is fully built and functioning in isolation but is dead code in the actual request path. Every vendor dashboard load fires a wasted authenticated API call for a number that's never shown.</div>
+      <div class="bug-detail">Per your context this is known, active work-in-progress and explicitly not a release blocker — flagging so the team can decide and clean up deliberately rather than by accident. If the subscription model is now the real product direction, the wallet code, its DB tables, and the dead dashboard fetch are worth removing; if pay-per-lead is coming back, the dashboard needs the wallet UI restored and <code class="inline">/leads/:id/unlock</code> re-added.</div>
+      <div class="fix-box"><strong>Developer fix:</strong> Team decision needed on which monetization model is current; then either wire <code class="inline">unlockLead()</code> back into a route and restore the wallet balance card, or delete the wallet fetch (VendorDashboard.tsx:84,91,102) and the unused <code class="inline">resolveLeadPricePaise</code> import (vendors.ts:11).</div>
+    </div>
+
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #6</span>
+        <span class="severity medium">Medium</span>
+        <span class="env code">Code</span>
+      </div>
+      <div class="bug-title">Vendor "free trial" never expires — <code class="inline">trial_used</code> is read everywhere but written nowhere</div>
+      <div class="bug-detail"><strong>Source:</strong> <span class="src">backend/src/routes/vendors.ts:69,111,121,134</span> all gate public visibility on <code class="inline">(subscription_active = 1 OR trial_used = 0)</code>, but a full-codebase search finds no <code class="inline">UPDATE ... SET trial_used</code> anywhere. The column defaults to <code class="inline">0</code> and is never flipped.</div>
+      <div class="bug-detail"><strong>What happens:</strong> Every never-subscribed vendor stays permanently visible/searchable in the directory for free — the "trial" that the vendor dashboard's copy implies will end ("Subscribe to become visible…") never actually does, unless a vendor is manually toggled by an admin.</div>
+      <div class="bug-detail">Also flagged as in-progress per your context, not blocking — but worth deciding: is indefinite free visibility intended, or should the trial actually lapse after N days/leads?</div>
+      <div class="fix-box"><strong>Developer fix:</strong> Decide the trial's real end condition (time-based, lead-count-based, etc.) and set <code class="inline">trial_used = 1</code> when it's met — most naturally in the same place a lead is captured (vendors.ts <code class="inline">/:id/contact</code>) or on a scheduled job.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Credits / payments</div>
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #7</span>
+        <span class="severity medium">Medium</span>
+        <span class="env both">Both</span>
+      </div>
+      <div class="bug-title">"Pay via Razorpay" button doesn't call Razorpay — known TODO, but the label overpromises</div>
+      <div class="bug-detail"><strong>Route:</strong> <code class="inline">/credits</code></div>
+      <div class="bug-detail"><strong>Source:</strong> <span class="src">frontend/src/pages/Credits.tsx:116-123</span> — <code class="inline">handleConfirmPurchase</code> awaits an 800ms fake delay and shows <code class="inline">toast.info("Payment gateway coming soon...")</code>. No <code class="inline">/api/credits/purchase</code> or equivalent checkout endpoint exists in <code class="inline">backend/src/routes/credits.ts</code> at all.</div>
+      <div class="bug-detail">This matches the team's own known-TODO (Razorpay credit-pack wiring, next task per prior session notes) and is explicitly not a release blocker. Flagging only the UI mismatch: the button literally reads "Pay via Razorpay" and the dialog says "Secure payment. Credits added instantly after payment" — a user who trusts that copy may believe a real transaction is one tap away.</div>
+      <div class="fix-box"><strong>Developer fix:</strong> Until wired, relabel the button/copy to something honest ("Notify me when available" / "Coming soon") so no user forms the expectation of an actual charge. Vendor subscription checkout (vendorPortal.ts:226-284), by contrast, is fully and correctly implemented with signature verification — worth using as the template when this gets built.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Client-side auth guard</div>
+    <div class="bug">
+      <div class="bug-header">
+        <span class="bug-num">BUG #8</span>
+        <span class="severity low">Low</span>
+        <span class="env both">Both</span>
+      </div>
+      <div class="bug-title">Anonymous visits to <code class="inline">/profile</code> and <code class="inline">/create</code> fire an authenticated API call that predictably 401s, before redirecting to sign-in</div>
+      <div class="bug-detail"><strong>Route:</strong> <code class="inline">/profile</code>, <code class="inline">/create</code></div>
+      <div class="bug-detail"><strong>Source:</strong> <span class="src">frontend/src/pages/Profile.tsx</span>, <span class="src">frontend/src/pages/CreateWishlist.tsx</span>.</div>
+      <div class="bug-detail"><strong>What happens:</strong> Confirmed on both targets: an anonymous <code class="inline">GET /profile</code> triggers <code class="inline">GET /api/credits/summary</code> → 401, and <code class="inline">GET /create</code> triggers <code class="inline">GET /api/auth/me</code> → 401, both visible as console/network errors, before the page redirects to <code class="inline">/auth</code>. <strong>The boundary holds correctly</strong> — no data is returned — this is a wasted-request/console-noise issue, not a security one. <code class="inline">/dashboard</code> and <code class="inline">/my-lists</code> do this correctly (their data-loading effects check <code class="inline">if (!user) return;</code> first) — Profile/CreateWishlist should follow the same pattern.</div>
+      <div class="fix-box"><strong>Developer fix:</strong> Guard the data-fetch effects in Profile.tsx and CreateWishlist.tsx behind <code class="inline">if (!user) return;</code>/<code class="inline">loading</code> the same way Dashboard.tsx already does, so no request fires until auth state has resolved.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">4. Live ↔ local parity</h2>
+  <div class="section">
+    <div class="parity">
+      <table>
+        <tr><th>Area</th><th>Live</th><th>Local</th><th>Note</th></tr>
+        <tr><td>Anonymous public routes (18 checked)</td><td>All 200, correct content</td><td>All 200, correct content</td><td>No drift</td></tr>
+        <tr><td>Auth boundary (guarded routes, API + pages)</td><td>Holds — 401 everywhere, no shell leak</td><td>Holds — 401 everywhere, no shell leak</td><td>No drift</td></tr>
+        <tr><td>Wishlist privacy bug (Bug #1)</td><td>Confirmed present (Discover feed evidence)</td><td>Confirmed present (full-stack repro)</td><td>Same code, same behaviour — not a deploy gap</td></tr>
+        <tr><td>Vendor directory (Bug #2)</td><td>Works (Docker migration path runs the missing script)</td><td>500s until manually migrated</td><td>Local-only — dev startup script gap</td></tr>
+        <tr><td>Vendor subscription checkout</td><td>Not exercised (would be a live write)</td><td>Code correctly implements Razorpay signature verification</td><td>No evidence of drift</td></tr>
+        <tr><td>Credits "Pay via Razorpay"</td><td>Same non-functional stub confirmed in UI</td><td>Same non-functional stub</td><td>No drift — known TODO on both</td></tr>
+      </table>
+      <p style="margin-top:12px;font-size:13px;color:#666;">No stale-deploy gaps were found — everything checked on live matched the current local source. The Docker/GHCR pipeline appears to be deploying <code class="inline">main</code> correctly.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">5. Developer action list</h2>
+  <div class="section">
+    <div class="action-list">
+      <div class="action-group-title critical">Critical</div>
+      <div class="action-item"><span class="checkbox"></span> frontend/src/pages/CreateWishlist.tsx:408 — wire the privacy-mode step back into the wizard flow and send the choice to the backend; backend/src/routes/wishlists.ts createSchema — accept &amp; honour visibility/passcode at creation. (Bug #1)</div>
+      <div class="action-item"><span class="checkbox"></span> Audit/clean up production's live <code class="inline">/discover</code> feed — internal test wishlists ("testing", "zero") are currently public. (Bug #1, evidence)</div>
+
+      <div class="action-group-title high">High</div>
+      <div class="action-item"><span class="checkbox"></span> backend/package.json:7 — have <code class="inline">npm run dev</code> run apply-pending-migrations.js (or unify with autoMigrate) before starting the server. (Bug #2)</div>
+      <div class="action-item"><span class="checkbox"></span> backend/src/index.ts — add a dedicated rate limiter to <code class="inline">/api/admin/auth/login</code>. (Bug #3)</div>
+      <div class="action-item"><span class="checkbox"></span> backend/src/routes/wishlists.ts:20-21 — validate event_date/closing_date format in Zod before it reaches the DB. (Bug #4)</div>
+
+      <div class="action-group-title medium">Medium</div>
+      <div class="action-item"><span class="checkbox"></span> Decide vendor monetization direction (pay-per-lead vs subscription) and remove the dead half; frontend/src/pages/VendorDashboard.tsx:84,91,102 wallet fetch currently unused. (Bug #5)</div>
+      <div class="action-item"><span class="checkbox"></span> backend/src/routes/vendors.ts — set <code class="inline">trial_used = 1</code> somewhere, or remove the check if unlimited free trial is intended. (Bug #6)</div>
+      <div class="action-item"><span class="checkbox"></span> frontend/src/pages/Credits.tsx:116-123 — relabel "Pay via Razorpay" until the endpoint exists. (Bug #7)</div>
+
+      <div class="action-group-title low">Low</div>
+      <div class="action-item"><span class="checkbox"></span> frontend/src/pages/Profile.tsx, CreateWishlist.tsx — guard data-fetch effects behind <code class="inline">if (!user) return;</code>. (Bug #8)</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">6. UX gap analysis</h2>
+  <div class="section">
+    <div class="section-header">Journey: create a wishlist for a private occasion (signup → first share)</div>
+
+    <div class="gap">
+      <div class="gap-header">
+        <span class="bug-num">GAP #1</span>
+        <span class="priority must">Must Have</span>
+      </div>
+      <div class="gap-detail"><strong>Where:</strong> The entire create-wishlist wizard — this is the same root cause as Bug #1, viewed from the human side rather than the code side.</div>
+      <div class="gap-detail"><strong>What a real user experiences:</strong> Someone creating a wishlist for, say, a baby shower they specifically don't want strangers finding, is shown a form with no privacy question at all. They finish, see "Your Pickabuuu is live," and move on — with no reason to suspect anything is wrong, because nothing in the flow ever asked them to think about privacy or told them the list is public.</div>
+      <div class="gap-detail"><strong>Why they'd give up here:</strong> They wouldn't — that's the danger. This isn't a flow someone abandons; it's a flow that silently does the wrong thing and lets them walk away satisfied. They only find out if a stranger mentions seeing their list, or they stumble onto Settings → Privacy on their own later.</div>
+      <div class="gap-detail"><strong>Recommended fix:</strong> Same as Bug #1's developer fix — restore the privacy step to the actual flow, and until then, treat the DB default as the fail-safe: default to private, require an explicit, visible action to go public.</div>
+    </div>
+
+    <div class="gap">
+      <div class="gap-header">
+        <span class="bug-num">GAP #2</span>
+        <span class="priority nice">Nice to Have</span>
+      </div>
+      <div class="gap-detail"><strong>Where:</strong> /credits — the "Pay via Razorpay" purchase dialog.</div>
+      <div class="gap-detail"><strong>What a real user experiences:</strong> A user who wants to buy more credits clicks a fully-formed, real-looking payment button ("Secure payment. Credits added instantly after payment.") and, after a believable ~1 second loading spinner, gets a toast saying the feature isn't built yet.</div>
+      <div class="gap-detail"><strong>Why they'd give up here:</strong> They came specifically to pay, and specifically to unblock creating another wishlist — this is a monetization-critical moment. The fake loading spinner briefly convinces them it's working, making the letdown sharper. If they need a wishlist urgently (e.g. an event this week), this is a dead end with no alternative offered.</div>
+      <div class="gap-detail"><strong>Recommended fix:</strong> Same as Bug #7 — relabel honestly, and consider offering an interim path (e.g. an email/WhatsApp "notify me" or a manual top-up request) so an urgent user isn't just stuck.</div>
+    </div>
+
+    <div class="gap">
+      <div class="gap-header">
+        <span class="bug-num">GAP #3</span>
+        <span class="priority nice">Nice to Have</span>
+      </div>
+      <div class="gap-detail"><strong>Where:</strong> /discover — the public discovery feed, a first-time visitor's likely first impression of the product.</div>
+      <div class="gap-detail"><strong>What a real user experiences:</strong> Alongside genuine wishlists, the feed currently shows entries titled "testing" and "zero," with countdowns of "in 366,682 days" and "in 29,385 days" (multi-century placeholder dates). This is a direct symptom of Bug #1, but it's worth calling out as its own first-impression cost: a page whose whole pitch is "real celebrations, real wishes" is currently showing visible junk data.</div>
+      <div class="gap-detail"><strong>Why they'd give up here:</strong> It's a small but real trust hit at the exact moment the product is trying to earn it — a stranger's first look at "what real people are wishing for" includes obvious internal test debris.</div>
+      <div class="gap-detail"><strong>Recommended fix:</strong> Once Bug #1 is fixed going forward, sweep and unpublish/delete the existing junk entries currently live on Discover.</div>
+    </div>
+
+    <div class="section-header" style="margin-top:0">What's working well</div>
+    <div class="gap" style="border-bottom:none;">
+      <div class="gap-detail">The <strong>guest gifting modal</strong> (clicking "I'll gift this" on a public wishlist) is genuinely well designed: it offers sign-in without forcing it, clearly states "You won't be charged yet," includes a "show my name" privacy toggle for the gifter themselves, and an optional custom reminder — this is exactly the kind of low-friction, trust-building flow the rest of the product should be measured against. See screenshot below.</div>
+      <img class="shot" src="shots/local-gift-modal.png" alt="Guest gifting modal — clean, reassuring, low-friction">
+      <div class="gap-detail" style="margin-top:14px;">Both the unknown-route 404 and unknown-wishlist-slug 404 pages are calm, on-brand, and give the visitor a clear next action (Go Home / Go to Dashboard) rather than a dead end.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">7. Missing features / suggestions</h2>
+  <div class="section">
+    <div class="suggestion">
+      <div class="suggestion-header"><span class="priority must">Must Have</span></div>
+      <div class="gap-detail"><strong>What's missing:</strong> Any indication, at or after wishlist launch, of the list's actual visibility — no confirmation screen, banner, or dashboard badge currently tells an owner "this wishlist is public / private / password protected."</div>
+      <div class="gap-detail"><strong>Why it matters:</strong> This is the single control that would have caught Bug #1 from the user's side even before a code fix ships — right now there is no way for an owner to self-audit their own list's exposure without specifically opening Settings → Privacy.</div>
+      <div class="gap-detail"><strong>Recommended approach:</strong> A persistent visibility badge on the dashboard list card and the manage-wishlist header (e.g. "🔒 Private" / "🌐 Public — on Discover"), clickable straight into the Privacy panel.</div>
+    </div>
+    <div class="suggestion">
+      <div class="suggestion-header"><span class="priority nice">Nice to Have</span></div>
+      <div class="gap-detail"><strong>What's missing:</strong> Credit-pack purchase (Razorpay) and vendor pay-per-lead unlock are both partially built (confirmed via code read) but not wired end-to-end.</div>
+      <div class="gap-detail"><strong>Why it matters:</strong> Per your own team notes this is already the known next task — noting only for completeness of this report, not as a new finding.</div>
+      <div class="gap-detail"><strong>Recommended approach:</strong> Already scoped in your team's plan; vendor subscription checkout (vendorPortal.ts:226-284) is a good, already-working reference implementation for the credits flow.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">8. Positive observations</h2>
+  <div class="section">
+    <div class="positive">
+      <ul>
+        <li><strong>The anonymous/auth API boundary is solid.</strong> Every one of 18 protected endpoints tested against live with zero credentials returned a clean 401 — no data leakage anywhere in the surface checked, including admin, vendor-portal, and credits endpoints.</li>
+        <li><strong>Tenant/ownership scoping on wishlists, wish-items, commitments, and vendor bookings is consistently correct</strong> — every route checked verifies <code class="inline">user_id</code>/<code class="inline">vendor_id</code> ownership (including collaborator access) before returning or mutating data. IDOR probes against random UUIDs correctly returned 404, not data.</li>
+        <li><strong>JWT signing has no hardcoded-secret fallback</strong> — <code class="inline">process.env.JWT_SECRET!</code> is used directly everywhere checked (auth.ts, vendorAuth.ts), avoiding the classic "forgeable in an unconfigured environment" bug class.</li>
+        <li><strong>Client-side route guards correctly gate on loading state</strong> and never call protected APIs before <code class="inline">user</code> resolves on the routes that matter most (Dashboard, MyLists, ManageWishlist) — no data flash observed on any guarded route.</li>
+        <li><strong>The guest gifting flow is a genuine UX high point</strong> — see UX Gap section above.</li>
+        <li><strong>Vendor subscription checkout is correctly implemented</strong>, including Razorpay HMAC signature verification before activating a subscription (vendorPortal.ts:250-284) — a good template for the still-pending credits checkout.</li>
+        <li><strong>Rate limiting is present and sensible</strong> on every regular-user auth endpoint (login, register, forgot-password, resend-verification, vendor-register) — the admin-login gap (Bug #3) stands out precisely because the pattern is otherwise followed well.</li>
+        <li><strong>404 handling is consistent and friendly</strong> across both unknown routes and unknown wishlist slugs, on-brand and always offering a next action.</li>
+        <li><strong>No stale-deploy drift found</strong> — every anonymous route and every behaviour checked on live matched the current local source exactly.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

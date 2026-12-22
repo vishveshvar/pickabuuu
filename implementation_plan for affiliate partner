@@ -1,0 +1,57 @@
+# Wishlist Module: Affiliate Integration & Security Patch Plan
+
+## Overview
+This document outlines the implementation plan for the **Affiliate Partners Integration** on user wishlists, as well as critical **Security & Performance Patches** required for the existing wishlist infrastructure. 
+
+---
+
+## Part 1: Affiliate Partners Integration
+**Goal:** Automatically convert standard e-commerce links (Amazon, Flipkart) added by users into Pickabuuu's affiliate links. When friends/family purchase a gift through these links, Pickabuuu will earn a commission.
+
+### 1. Backend Link Conversion Utility
+- Create a new utility (`backend/src/utils/affiliate.ts`) with a `convertAffiliateLink(url)` function.
+- This function will extract the product ID (e.g., Amazon ASIN) and append our affiliate tag (e.g., `tag=pickabuuu-21`).
+- **Short Link Resolution:** Implement logic to resolve (unshorten) short URLs (like `amzn.in` or `flipkart.com/dl`) before extracting the product ID.
+
+### 2. Database Modifications
+- Run a migration to add an `affiliate_link` column to the `wish_items` table.
+- **Fallback Mechanism:** Both the original `external_link` and the generated `affiliate_link` will be stored. If the affiliate link breaks, the system will fall back to the original link.
+
+### 3. API & Frontend Integration
+- Update `POST /api/wish-items` and `PUT /api/wish-items/:id` to automatically generate the `affiliate_link` during item creation/updates.
+- Update the **Public Wishlist Page** (`PublicWishlist.tsx`) so that the "Buy this Gift" button redirects to the `affiliate_link` (if available) instead of the plain `external_link`.
+- Add an **Affiliate Disclosure** to the website footer to comply with Amazon Associates Terms of Service and prevent account bans.
+
+---
+
+## Part 2: Critical Security & Logic Patches
+During the review of the Wishlist module (`wishlists.ts` and `wishItems.ts`), several critical vulnerabilities were identified that must be patched before scaling.
+
+### 1. Discover API Cache DDoS Vulnerability
+- **Issue:** The `GET /api/wishlists/discover` endpoint appends the raw `offset` parameter to the Redis cache key. An attacker can request thousands of random offsets (`?offset=99999`), causing a Redis memory leak/DDoS.
+- **Fix:** Enforce a hard maximum limit on the `offset` parameter (e.g., max 500) and clamp negative limit values (`Math.max(1, Math.min(..., 48))`) to prevent bypasses.
+
+### 2. Unlimited Plan Abuse (Rate Limiting)
+- **Issue:** Users on the "Unlimited Plan" have no rate limits on wishlist creation. A malicious script can create 10,000 wishlists in seconds, degrading database performance.
+- **Fix:** Implement a soft rate-limit (throttle) allowing a maximum of 50 wishlist creations per day, even for unlimited accounts.
+
+### 3. Anonymous Flagging Spam
+- **Issue:** `POST /api/wish-items/:id/flag` lacks authentication. Anyone can spam this endpoint to flag items indefinitely.
+- **Fix:** Implement IP-based rate limiting (e.g., 5 flags per hour per IP) or require CAPTCHA/Authentication.
+
+### 4. Code Quality & URL Validation
+- **Issue:** `external_link` and `image_url` are validated only as generic strings in Zod. This opens up potential Cross-Site Scripting (XSS) attacks.
+- **Fix:** Enforce strict URL validation using Zod's `.url()` schema modifier.
+- **Issue:** `POST /api/wish-items/:id/reserve` locks an item for 10 minutes without a way to manually un-reserve it if the user cancels the payment flow.
+- **Fix:** Introduce a `POST /api/wish-items/:id/release` endpoint to instantly free up the item upon cancellation.
+
+---
+
+## ⚠️ User Review Required
+> [!IMPORTANT]
+> Please review this comprehensive plan. Click **"Proceed"** to approve the plan so the development work can begin immediately. 
+
+## ❓ Open Questions for Management
+> [!WARNING]
+> 1. Do we want to support only Amazon & Flipkart natively, or integrate a 3rd-party aggregator like Cuelinks/INRDeals to support hundreds of platforms automatically?
+> 2. What is our official Amazon Affiliate Tracking ID?
